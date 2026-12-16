@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio-Lab Mercurio (Hg) | Toxicología Bioquímica y Molecular</title>
+    <!-- Tailwind CSS vía CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Outfit para títulos y Plus Jakarta Sans para lectura científica -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconos científicos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Outfit"', 'sans-serif'],
+                    },
+                    colors: {
+                        cobalt: '#0f172a',
+                        indigoDeep: '#1e1b4b',
+                        hgElemental: '#06b6d4',
+                        hgInorganic: '#f59e0b',
+                        hgOrganic: '#ec4899',
+                        hgPurple: '#8b5cf6',
+                        hgEmerald: '#10b981',
+                        hgCoral: '#f43f5e'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados para Glassmorphism, animaciones y simulación */
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.55);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .glass-card-hover {
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card-hover:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.28);
+            box-shadow: 0 12px 40px 0 rgba(6, 182, 212, 0.2);
+        }
+
+        /* Gradiente animado para título principal */
+        .animated-gradient-text {
+            background: linear-gradient(90deg, #06b6d4, #ec4899, #f59e0b, #10b981, #06b6d4);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientFlow 8s ease infinite;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Animación de flotación para Dr. Selenio */
+        @keyframes floatMascot {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        .mascot-float {
+            animation: floatMascot 4s ease-in-out infinite;
+        }
+
+        /* Parpadeo de ojos de la mascota */
+        @keyframes blinkEyes {
+            0%, 92%, 100% { transform: scaleY(1); }
+            96% { transform: scaleY(0.1); }
+        }
+
+        .mascot-eyes {
+            transform-origin: center;
+            animation: blinkEyes 4.5s infinite;
+        }
+
+        /* Órbita electrónica del átomo de Selenio */
+        @keyframes spinOrbit {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .orbit-spin {
+            transform-origin: 60px 60px;
+            animation: spinOrbit 12s linear infinite;
+        }
+
+        .orbit-spin-reverse {
+            transform-origin: 60px 60px;
+            animation: spinOrbit 16s linear infinite reverse;
+        }
+
+        /* Tarjetas KPI Flippables */
+        .kpi-card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .kpi-flipped .kpi-card-inner {
+            transform: rotateY(180deg);
+        }
+        .kpi-front, .kpi-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .kpi-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Animaciones de partículas en Simulador BHE */
+        @keyframes pulseGlow {
+            0%, 100% { filter: drop-shadow(0 0 6px currentColor); }
+            50% { filter: drop-shadow(0 0 16px currentColor); }
+        }
+
+        .glow-effect {
+            animation: pulseGlow 2.5s infinite;
+        }
+
+        /* Scrollbar estilizado */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+
+        /* Ocultar scrollbar en barra de navegación móvil */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Nuevas animaciones dinámicas e interactivas */
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(18px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .animate-module-enter {
+            animation: slideUpFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes popScale {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.14) rotate(-4deg); }
+            75% { transform: scale(0.96) rotate(2deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        .animate-pop {
+            animation: popScale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes shimmerSweep {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(200%); }
+        }
+
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+            transform: translateX(-100%);
+            transition: none;
+        }
+        .btn-shimmer:hover::after {
+            animation: shimmerSweep 0.85s ease-in-out;
+        }
+
+        .interactive-tilt {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .interactive-tilt:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 14px 35px -8px rgba(6, 182, 212, 0.25);
+        }
+        .interactive-tilt:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body class="relative selection:bg-pink-500 selection:text-white">
+
+    <!-- Canvas de partículas moleculares flotantes en el fondo -->
+    <canvas id="bg-particles" class="fixed inset-0 pointer-events-none z-0 opacity-45"></canvas>
+
+    <!-- Barra Superior Fija: Progreso de Aprendizaje + Navegación Píldora -->
+    <header class="sticky top-0 z-40 glass-card border-b border-white/10">
+        <!-- Barra de progreso superior -->
+        <div class="w-full h-1.5 bg-slate-900/90 overflow-hidden">
+            <div id="learning-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-pink-500 to-emerald-400 transition-all duration-500 ease-out" style="width: 20%;"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row items-center justify-between gap-3">
+            <!-- Logo / Título compacto -->
+            <div class="flex items-center justify-between w-full lg:w-auto">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-indigo-600 flex items-center justify-center font-display font-extrabold text-slate-950 text-lg shadow-lg shadow-cyan-500/30">
+                        Hg
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-white tracking-tight text-base sm:text-lg block leading-none">Bio-Lab Mercurio</span>
+                        <span class="text-[11px] text-cyan-300 font-medium tracking-wider uppercase">Toxicología Molecular (Z=80)</span>
+                    </div>
+                </div>
+                
+                <!-- Indicador de progreso móvil -->
+                <div class="lg:hidden flex items-center gap-2 bg-slate-900/70 px-3 py-1 rounded-full border border-white/10">
+                    <i class="fa-solid fa-flask text-emerald-400 text-xs"></i>
+                    <span id="progress-text-mobile" class="text-xs font-bold text-slate-200">20%</span>
+                </div>
+            </div>
+
+            <!-- Barra de Navegación tipo Píldora (Tabs) -->
+            <nav aria-label="Módulos de aprendizaje" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar w-full lg:w-auto py-1 px-1 bg-slate-950/60 rounded-full border border-white/10">
+                <button onclick="switchModule(1)" id="nav-btn-1" class="nav-pill active whitespace-nowrap px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center gap-1.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-md shadow-cyan-500/25">
+                    <i class="fa-solid fa-atom"></i> <span>1. Resumen</span>
+                </button>
+                <button onclick="switchModule(2)" id="nav-btn-2" class="nav-pill whitespace-nowrap px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-all duration-300 flex items-center gap-1.5">
+                    <i class="fa-solid fa-vials"></i> <span>2. Especies y ADME</span>
+                </button>
+                <button onclick="switchModule(3)" id="nav-btn-3" class="nav-pill whitespace-nowrap px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-all duration-300 flex items-center gap-1.5">
+                    <i class="fa-solid fa-dna"></i> <span>3. Cascada Molecular</span>
+                </button>
+                <button onclick="switchModule(4)" id="nav-btn-4" class="nav-pill whitespace-nowrap px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-all duration-300 flex items-center gap-1.5">
+                    <i class="fa-solid fa-stethoscope"></i> <span>4. Clínica y Quelación</span>
+                </button>
+                <button onclick="switchModule(5)" id="nav-btn-5" class="nav-pill whitespace-nowrap px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-all duration-300 flex items-center gap-1.5">
+                    <i class="fa-solid fa-trophy text-amber-400"></i> <span>5. Arena Quiz</span>
+                </button>
+            </nav>
+
+            <!-- Indicador de progreso Desktop -->
+            <div class="hidden lg:flex items-center gap-2.5 bg-slate-900/70 px-3.5 py-1.5 rounded-full border border-white/10">
+                <i class="fa-solid fa-graduation-cap text-emerald-400 text-sm"></i>
+                <span class="text-xs text-slate-300">Progreso:</span>
+                <span id="progress-text-desktop" class="text-xs font-bold text-emerald-400">20%</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal de Módulos -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-36">
+
+        <!-- ===================================================================== -->
+        <!-- MÓDULO 1: HERO & RESUMEN EJECUTIVO INTERACTIVO                        -->
+        <!-- ===================================================================== -->
+        <section id="module-1" class="module-section space-y-8 animate-fadeIn">
+            <!-- Hero Banner -->
+            <div class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden border border-cyan-500/20">
+                <div class="absolute -top-24 -right-24 w-72 h-72 bg-pink-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="relative z-10 max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-bold uppercase tracking-wider mb-4">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                        Bioquímica • Toxicología Ambiental • Medicina Molecular
+                    </div>
+                    <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-4">
+                        Toxicidad Bioquímica y Molecular del <span class="animated-gradient-text">Mercurio (Hg)</span>
+                    </h1>
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-6">
+                        Explora desde la química cuántica de los ácidos blandos de Pearson hasta el colapso mitocondrial, el mimetismo molecular en la barrera hematoencefálica y el rescate farmacológico mediante quelantes ditioles.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="switchModule(2)" class="btn-shimmer px-6 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-cyan-500/30 transition-all hover:scale-105 active:scale-95 flex items-center gap-2 cursor-pointer">
+                            <span>Comenzar Exploración ADME</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button onclick="toggleHowItWorks(true)" class="btn-shimmer px-6 py-3 rounded-2xl bg-gradient-to-r from-fuchsia-500/20 to-violet-500/20 hover:from-fuchsia-500/30 hover:to-violet-500/30 border border-fuchsia-400/40 text-fuchsia-200 font-bold text-sm shadow-lg shadow-fuchsia-500/10 transition-all hover:scale-105 active:scale-95 flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-circle-play text-fuchsia-400"></i>
+                            <span>¿Cómo Funciona?</span>
+                        </button>
+                        <button onclick="switchModule(5)" class="px-6 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm transition-all hover:scale-105 active:scale-95 flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-bolt text-amber-400 animate-pulse"></i>
+                            <span>Ir directo al Quiz Clínico</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Encabezado KPI Cards -->
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-cyan-400"></i> Pilares Moleculares (Resumen Ejecutivo)
+                    </h2>
+                    <p class="text-sm text-slate-400">Haz clic o toca cada tarjeta para revelar su fundamento bioquímico profundo.</p>
+                </div>
+            </div>
+
+            <!-- 4 Tarjetas KPI Interactivas (Flip Cards) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- KPI 1 -->
+                <div onclick="this.classList.toggle('kpi-flipped')" class="kpi-card interactive-tilt h-72 cursor-pointer perspective-1000 group">
+                    <div class="kpi-card-inner relative w-full h-full">
+                        <!-- Frente -->
+                        <div class="kpi-front absolute inset-0 glass-card rounded-3xl p-6 flex flex-col justify-between border border-cyan-400/30 group-hover:border-cyan-400/70 transition-colors">
+                            <div class="flex items-center justify-between">
+                                <span class="w-12 h-12 rounded-2xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-2xl border border-cyan-400/30 group-hover:rotate-12 transition-transform">
+                                    <i class="fa-solid fa-ban"></i>
+                                </span>
+                                <span class="text-xs font-bold text-cyan-400 bg-cyan-950/80 px-2.5 py-1 rounded-full">01 • Naturaleza</span>
+                            </div>
+                            <div>
+                                <h3 class="font-display text-xl font-bold text-white mb-2">Xenobiótico No Esencial</h3>
+                                <p class="text-sm text-slate-300">Metal pesado de transición (Z=80) sin ninguna función biológica ni cofactor conocido en el ser humano.</p>
+                            </div>
+                            <div class="text-xs text-cyan-300 font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-rotate"></i> Toca para ver detalle molecular
+                            </div>
+                        </div>
+                        <!-- Dorso -->
+                        <div class="kpi-back absolute inset-0 rounded-3xl p-6 bg-gradient-to-br from-cyan-950 to-slate-900 border border-cyan-400 flex flex-col justify-between">
+                            <div class="text-xs font-bold uppercase tracking-wider text-cyan-300">Persistencia y Bioacumulación</div>
+                            <p class="text-sm text-slate-200 leading-relaxed">
+                                Al no existir rutas metabólicas de degradación elemental, el mercurio persiste en tejidos biológicos con vidas medias de <strong>45 a 70 días</strong> en sangre y años en el parénquima cerebral tras su oxidación intracelular.
+                            </p>
+                            <div class="text-xs text-cyan-400 font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-rotate-left"></i> Volver
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KPI 2 -->
+                <div onclick="this.classList.toggle('kpi-flipped')" class="kpi-card interactive-tilt h-72 cursor-pointer perspective-1000 group">
+                    <div class="kpi-card-inner relative w-full h-full">
+                        <!-- Frente -->
+                        <div class="kpi-front absolute inset-0 glass-card rounded-3xl p-6 flex flex-col justify-between border border-amber-400/30 group-hover:border-amber-400/70 transition-colors">
+                            <div class="flex items-center justify-between">
+                                <span class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-2xl border border-amber-400/30 group-hover:rotate-12 transition-transform">
+                                    <i class="fa-solid fa-magnet"></i>
+                                </span>
+                                <span class="text-xs font-bold text-amber-400 bg-amber-950/80 px-2.5 py-1 rounded-full">02 • Afinidad HSAB</span>
+                            </div>
+                            <div>
+                                <h3 class="font-display text-xl font-bold text-white mb-2">Ácido Blando de Pearson</h3>
+                                <p class="text-sm text-slate-300">Unión covalente extrema a grupos Tiol (<strong>-SH</strong>) de cisteína y Selenol (<strong>-SeH</strong>) de selenocisteína.</p>
+                            </div>
+                            <div class="text-xs text-amber-300 font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-rotate"></i> Toca para ver detalle molecular
+                            </div>
+                        </div>
+                        <!-- Dorso -->
+                        <div class="kpi-back absolute inset-0 rounded-3xl p-6 bg-gradient-to-br from-amber-950 to-slate-900 border border-amber-400 flex flex-col justify-between">
+                            <div class="text-xs font-bold uppercase tracking-wider text-amber-300">Jerarquía de Reactividad</div>
+                            <p class="text-sm text-slate-200 leading-relaxed">
+                                Según la teoría HSAB, los iones Hg<sup>2+</sup> y CH<sub>3</sub>Hg<sup>+</sup> son electrófilos blandos polarizables. Su afinidad por el grupo <strong>-SeH</strong> (pKa ≈ 5.2, ionizado a pH fisiológico) supera en <strong>varios órdenes de magnitud</strong> a la de los tioles (-SH).
+                            </p>
+                            <div class="text-xs text-amber-400 font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-rotate-left"></i> Volver
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KPI 3 -->
+                <div onclick="this.classList.toggle('kpi-flipped')" class="kpi-card interactive-tilt h-72 cursor-pointer perspective-1000 group">
+                    <div class="kpi-card-inner relative w-full h-full">
+                        <!-- Frente -->
+                        <div class="kpi-front absolute inset-0 glass-card rounded-3xl p-6 flex flex-col justify-between border border-pink-500/30 group-hover:border-pink-500/70 transition-colors">
+                            <div class="flex items-center justify-between">
+                                <span class="w-12 h-12 rounded-2xl bg-pink-500/20 text-pink-300 flex items-center justify-center text-2xl border border-pink-500/30 group-hover:rotate-12 transition-transform">
+                                    <i class="fa-solid fa-brain"></i>
+                                </span>
+                                <span class="text-xs font-bold text-pink-400 bg-pink-950/80 px-2.5 py-1 rounded-full">03 • Neurotoxina</span>
+                            </div>
+                            <div>
+                                <h3 class="font-display text-xl font-bold text-white mb-2">Metilmercurio (CH<sub>3</sub>Hg<sup>+</sup>)</h3>
+                                <p class="text-sm text-slate-300">Forma más neurotóxica y teratogénica; cruza BHE y placenta vía mimetismo molecular con L-metionina.</p>
+                            </div>
+                            <div class="text-xs text-pink-300 font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-rotate"></i> Toca para ver detalle molecular
+                            </div>
+                        </div>
+                        <!-- Dorso -->
+                        <div class="kpi-back absolute inset-0 rounded-3xl p-6 bg-gradient-to-br from-pink-950 to-slate-900 border border-pink-500 flex flex-col justify-between">
+                            <div class="text-xs font-bold uppercase tracking-wider text-pink-300">Caballo de Troya LAT1</div>
+                            <p class="text-sm text-slate-200 leading-relaxed">
+                                El aducto <strong>CH<sub>3</sub>Hg-L-cisteína</strong> imita estéricamente al aminoácido esencial <strong>L-metionina</strong>, engañando al transportador de aminoácidos neutros grandes <strong>LAT1 (SLC7A5)</strong> en el endotelio cerebral y sincitiotrofoblasto.
+                            </p>
+                            <div class="text-xs text-pink-400 font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-rotate-left"></i> Volver
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KPI 4 -->
+                <div onclick="this.classList.toggle('kpi-flipped')" class="kpi-card interactive-tilt h-72 cursor-pointer perspective-1000 group">
+                    <div class="kpi-card-inner relative w-full h-full">
+                        <!-- Frente -->
+                        <div class="kpi-front absolute inset-0 glass-card rounded-3xl p-6 flex flex-col justify-between border border-emerald-400/30 group-hover:border-emerald-400/70 transition-colors">
+                            <div class="flex items-center justify-between">
+                                <span class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-2xl border border-emerald-400/30 group-hover:rotate-12 transition-transform">
+                                    <i class="fa-solid fa-burst"></i>
+                                </span>
+                                <span class="text-xs font-bold text-emerald-400 bg-emerald-950/80 px-2.5 py-1 rounded-full">04 • Daño Celular</span>
+                            </div>
+                            <div>
+                                <h3 class="font-display text-xl font-bold text-white mb-2">Colapso Bioenergético</h3>
+                                <p class="text-sm text-slate-300">Estrés oxidativo masivo, apertura del poro mitocondrial mPTP, excitotoxicidad NMDA y apoptosis.</p>
+                            </div>
+                            <div class="text-xs text-emerald-300 font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-rotate"></i> Toca para ver detalle molecular
+                            </div>
+                        </div>
+                        <!-- Dorso -->
+                        <div class="kpi-back absolute inset-0 rounded-3xl p-6 bg-gradient-to-br from-emerald-950 to-slate-900 border border-emerald-400 flex flex-col justify-between">
+                            <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">Tríada Letal Intracelular</div>
+                            <p class="text-sm text-slate-200 leading-relaxed">
+                                1) Depleción de GSH e inhibición de GPx/TrxR.<br>
+                                2) Bloqueo de Complejos I-III mitocondriales y salida de Citocromo c (Caspasas 9/3).<br>
+                                3) Sobrecarga de Ca<sup>2+</sup> y despolimerización de tubulina &alpha;/&beta;.
+                            </p>
+                            <div class="text-xs text-emerald-400 font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-rotate-left"></i> Volver
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MÓDULO 2: EXPLORADOR DE ESPECIES QUÍMICAS Y TOXICOCINÉTICA (ADME)     -->
+        <!-- ===================================================================== -->
+        <section id="module-2" class="module-section hidden space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Módulo 02 • Toxicocinética Comparada</span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1">Especies Químicas y Simulador de Barrera (BHE)</h2>
+                </div>
+                
+                <!-- Selector Interactivo de Especie -->
+                <div class="flex flex-wrap gap-2 bg-slate-950/70 p-1.5 rounded-2xl border border-white/10">
+                    <button onclick="selectSpecies('Hg0')" id="btn-species-Hg0" class="species-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/30 cursor-pointer">
+                        Hg<sup>0</sup> Elemental
+                    </button>
+                    <button onclick="selectSpecies('Hg2')" id="btn-species-Hg2" class="species-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-300 hover:bg-white/10 cursor-pointer">
+                        Hg<sup>+</sup> / Hg<sup>2+</sup> Inorgánico
+                    </button>
+                    <button onclick="selectSpecies('CH3Hg')" id="btn-species-CH3Hg" class="species-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-300 hover:bg-white/10 cursor-pointer">
+                        CH<sub>3</sub>Hg<sup>+</sup> Orgánico
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Principal: Ficha ADME + Simulador BHE Interactivo -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Columna Izquierda: Ficha ADME Dinámica (5 cols) -->
+                <div id="adme-card" class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-7 border border-cyan-400/40 flex flex-col justify-between space-y-6 transition-all duration-300">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span id="adme-badge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">
+                                Vapor Metálico Liposoluble
+                            </span>
+                            <span id="adme-formula" class="font-display text-2xl font-extrabold text-cyan-400">Hg<sup>0</sup></span>
+                        </div>
+                        <h3 id="adme-title" class="font-display text-2xl font-bold text-white mb-2">Mercurio Elemental (Metálico)</h3>
+                        <p id="adme-subtitle" class="text-sm text-slate-300 leading-relaxed">
+                            Líquido plateado volátil a temperatura ambiente. Su neutralidad eléctrica y alta liposolubilidad le permiten atravesar membranas lipídicas por difusión simple.
+                        </p>
+                    </div>
+
+                    <!-- Barras de Absorción Animadas -->
+                    <div class="space-y-4 bg-slate-950/50 p-4 rounded-2xl border border-white/5">
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <span class="text-slate-300"><i class="fa-solid fa-lungs mr-1.5 text-cyan-400"></i>Vía Inhalatoria (Vapores)</span>
+                                <span id="abs-inh-val" class="text-cyan-400 font-bold">~80%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div id="abs-inh-bar" class="h-full bg-cyan-400 rounded-full transition-all duration-700" style="width: 80%;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <span class="text-slate-300"><i class="fa-solid fa-stomach mr-1.5 text-amber-400"></i>Vía Gastrointestinal (Oral)</span>
+                                <span id="abs-gi-val" class="text-slate-400 font-bold">&lt; 0.01% (Insignificante)</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div id="abs-gi-bar" class="h-full bg-amber-400 rounded-full transition-all duration-700" style="width: 2%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detalles ADME -->
+                    <div class="space-y-3 text-sm">
+                        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                            <span class="text-xs font-bold uppercase text-cyan-300 block mb-1">Fuentes Principales</span>
+                            <p id="adme-sources" class="text-slate-200">Termómetros y esfigmomanómetros rotos, amalgamas dentales, minería aurífera artesanal (amalgamación) e industria cloro-álcali.</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                            <span class="text-xs font-bold uppercase text-cyan-300 block mb-1">Distribución y Metabolismo Intracelular</span>
+                            <p id="adme-dist" class="text-slate-200">Cruza membrana alveolar, BHE y placenta. En eritrocitos y cerebro, la <strong>catalasa-peroxidasa</strong> lo oxida a Hg<sup>2+</sup> ("trampa iónica" en SNC).</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                            <span class="text-xs font-bold uppercase text-cyan-300 block mb-1">Vía de Excreción</span>
+                            <p id="adme-excretion" class="text-slate-200">Espiración pulmonar (como Hg<sup>0</sup>), excreción renal (como Hg<sup>2+</sup> oxidado) y fecal residual.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Simulador Visual Interactivo de BHE y Placenta (7 cols) -->
+                <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-7 border border-white/15 flex flex-col justify-between">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-microscope text-pink-400"></i> Simulador Dinámico de Transporte en BHE / Placenta
+                            </h3>
+                            <p class="text-xs text-slate-400">Observa el comportamiento molecular de la especie seleccionada frente al endotelio capilar cerebral.</p>
+                        </div>
+                        <button onclick="runBBESimulation()" id="btn-simulate-bbe" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/25 transition-all flex items-center gap-2 self-start sm:self-auto cursor-pointer">
+                            <i class="fa-solid fa-play"></i>
+                            <span>Simular Transporte</span>
+                        </button>
+                    </div>
+
+                    <!-- Lienzo SVG Interactivo de la Barrera Hematoencefálica -->
+                    <div class="relative w-full bg-slate-950/80 rounded-2xl border border-white/10 overflow-hidden p-2">
+                        <svg id="bbe-svg" viewBox="0 0 700 340" class="w-full h-auto select-none">
+                            <defs>
+                                <linearGradient id="bloodGrad" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="#450a0a" stop-opacity="0.8"/>
+                                    <stop offset="100%" stop-color="#881337" stop-opacity="0.6"/>
+                                </linearGradient>
+                                <linearGradient id="brainGrad" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="#1e1b4b" stop-opacity="0.85"/>
+                                    <stop offset="100%" stop-color="#3b0764" stop-opacity="0.9"/>
+                                </linearGradient>
+                                <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+                                    <feGaussianBlur stdDeviation="4" result="blur" />
+                                    <feMerge>
+                                        <feMergeNode in="blur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                            </defs>
+
+                            <!-- Zona 1: Luz Capilar (Sangre) -->
+                            <rect x="10" y="10" width="250" height="320" rx="16" fill="url(#bloodGrad)" stroke="#fb7185" stroke-opacity="0.35"/>
+                            <text x="135" y="36" text-anchor="middle" fill="#fda4af" font-size="13" font-weight="bold" font-family="Outfit">LUZ CAPILAR (SANGRE)</text>
+
+                            <!-- Zona 2: Barrera Endotelial (BHE) -->
+                            <rect x="275" y="10" width="130" height="115" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                            <text x="340" y="65" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="bold">Célula Endotelial</text>
+                            <text x="340" y="82" text-anchor="middle" fill="#64748b" font-size="10">(Unión Estrecha)</text>
+
+                            <!-- Canal Transportador LAT1 (SLC7A5) en el centro -->
+                            <rect x="272" y="138" width="136" height="64" rx="12" fill="#3b0764" stroke="#ec4899" stroke-width="2.5" stroke-dasharray="4 2"/>
+                            <text x="340" y="166" text-anchor="middle" fill="#f472b6" font-size="12" font-weight="bold">Transportador LAT1</text>
+                            <text x="340" y="183" text-anchor="middle" fill="#fbcfe8" font-size="10">(SLC7A5 • L-Metionina)</text>
+
+                            <!-- Célula Endotelial Inferior -->
+                            <rect x="275" y="215" width="130" height="115" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                            <text x="340" y="270" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="bold">Membrana Lipídica</text>
+                            <text x="340" y="287" text-anchor="middle" fill="#64748b" font-size="10">(Difusión Pasiva)</text>
+
+                            <!-- Zona 3: Parénquima Cerebral / Sincitiotrofoblasto -->
+                            <rect x="420" y="10" width="270" height="320" rx="16" fill="url(#brainGrad)" stroke="#c084fc" stroke-opacity="0.45"/>
+                            <text x="555" y="36" text-anchor="middle" fill="#e9d5ff" font-size="13" font-weight="bold" font-family="Outfit">PARÉNQUIMA CEREBRAL (SNC)</text>
+
+                            <!-- Enzima Catalasa en el cerebro (visible para Hg0) -->
+                            <g id="svg-catalase" opacity="0.35">
+                                <rect x="455" y="225" width="200" height="54" rx="12" fill="#083344" stroke="#06b6d4" stroke-width="1.5"/>
+                                <text x="555" y="248" text-anchor="middle" fill="#22d3ee" font-size="11" font-weight="bold">Enzima Catalasa-Peroxidasa</text>
+                                <text x="555" y="264" text-anchor="middle" fill="#a5f3fc" font-size="10">Oxida Hg⁰ → Hg²⁺ (Trampa Iónica)</text>
+                            </g>
+
+                            <!-- Órgano alternativo: Túbulo Proximal Renal (visible para Hg2+) -->
+                            <g id="svg-kidney" opacity="0.25">
+                                <rect x="35" y="245" width="200" height="65" rx="12" fill="#451a03" stroke="#f59e0b" stroke-width="1.5"/>
+                                <text x="135" y="272" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="bold">Corteza Renal (Túbulo Proximal)</text>
+                                <text x="135" y="289" text-anchor="middle" fill="#fde68a" font-size="10">Tropismo renal + Metalotioneínas</text>
+                            </g>
+
+                            <!-- Aducto L-Cisteína (aparece en modo CH3Hg+) -->
+                            <g id="sim-cysteine" transform="translate(110, 110)" opacity="0">
+                                <rect x="-46" y="-14" width="92" height="28" rx="14" fill="#10b981" stroke="#fff" stroke-width="1.5"/>
+                                <text x="0" y="4" text-anchor="middle" fill="#022c22" font-size="11" font-weight="bold">+ L-Cisteína</text>
+                            </g>
+
+                            <!-- Partícula Animada Principal -->
+                            <g id="sim-particle" transform="translate(110, 170)" filter="url(#neonGlow)">
+                                <circle id="particle-circle" r="24" fill="#06b6d4" stroke="#ffffff" stroke-width="2.5"/>
+                                <text id="particle-label" x="0" y="5" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">Hg⁰</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Caja de Narración del Simulador -->
+                    <div id="sim-status-box" class="mt-4 p-4 rounded-2xl bg-cyan-950/50 border border-cyan-400/30 flex items-start gap-3">
+                        <i class="fa-solid fa-circle-info text-cyan-400 text-lg mt-0.5"></i>
+                        <div class="text-xs sm:text-sm text-slate-200 leading-relaxed" id="sim-status-text">
+                            Presiona <strong>"Simular Transporte"</strong> para visualizar cómo el vapor de <strong>Hg<sup>0</sup></strong> atraviesa la bicapa lipídica de la BHE y es oxidado intracelularmente a <strong>Hg<sup>2+</sup></strong>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MÓDULO 3: CASCADA MOLECULAR DE TOXICIDAD (PASO A PASO)                -->
+        <!-- ===================================================================== -->
+        <section id="module-3" class="module-section hidden space-y-8">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-pink-400">Módulo 03 • Fisiopatología Celular</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1">Cascada Molecular de Toxicidad (4 Etapas)</h2>
+                <p class="text-sm text-slate-300 mt-1">Selecciona cada nodo de la cascada bioquímica para inspeccionar las enzimas diana, radicales libres y vías de muerte celular.</p>
+            </div>
+
+            <!-- Diagrama Interactivo de 4 Nodos Conectados -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 relative">
+                <!-- Nodo 1 -->
+                <button onclick="selectCascadeStep(1)" id="cascade-node-1" class="cascade-node interactive-tilt text-left p-5 rounded-3xl glass-card border-2 border-cyan-400 bg-cyan-950/40 transition-all cursor-pointer relative">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-9 h-9 rounded-xl bg-cyan-500 text-slate-950 font-display font-extrabold flex items-center justify-center">1</span>
+                        <span class="text-xs font-bold text-cyan-300 uppercase">Evento Primario</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-1">Secuestro de Tioles y Selenoles</h3>
+                    <p class="text-xs text-slate-300">Teoría HSAB de Pearson, bloqueo de Piruvato Deshidrogenasa (PDH) y caída de ATP.</p>
+                </button>
+
+                <!-- Nodo 2 -->
+                <button onclick="selectCascadeStep(2)" id="cascade-node-2" class="cascade-node interactive-tilt text-left p-5 rounded-3xl glass-card border border-white/15 hover:border-amber-400/60 transition-all cursor-pointer relative">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-400/40 font-display font-extrabold flex items-center justify-center">2</span>
+                        <span class="text-xs font-bold text-amber-300 uppercase">Estrés Redox</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-1">Colapso Antioxidante</h3>
+                    <p class="text-xs text-slate-300">Agotamiento de GSH (GS-Hg-SG), inhibición de GPx/TrxR y peroxidación lipídica (MDA).</p>
+                </button>
+
+                <!-- Nodo 3 -->
+                <button onclick="selectCascadeStep(3)" id="cascade-node-3" class="cascade-node interactive-tilt text-left p-5 rounded-3xl glass-card border border-white/15 hover:border-pink-400/60 transition-all cursor-pointer relative">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-9 h-9 rounded-xl bg-pink-500/20 text-pink-300 border border-pink-400/40 font-display font-extrabold flex items-center justify-center">3</span>
+                        <span class="text-xs font-bold text-pink-300 uppercase">Bioenergética</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-1">Mitocondria y Caos de Ca<sup>2+</sup></h3>
+                    <p class="text-xs text-slate-300">Bloqueo Complejos I-III, apertura mPTP, Citocromo c (Caspasas 9/3) y fallo Ca<sup>2+</sup>-ATPasa.</p>
+                </button>
+
+                <!-- Nodo 4 -->
+                <button onclick="selectCascadeStep(4)" id="cascade-node-4" class="cascade-node interactive-tilt text-left p-5 rounded-3xl glass-card border border-white/15 hover:border-emerald-400/60 transition-all cursor-pointer relative">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-display font-extrabold flex items-center justify-center">4</span>
+                        <span class="text-xs font-bold text-emerald-300 uppercase">Daño Tisular</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-1">Neurotoxicidad y Citoesqueleto</h3>
+                    <p class="text-xs text-slate-300">Bloqueo EAAT1/EAAT2, excitotoxicidad NMDA y despolimerización de Tubulina &alpha;/&beta;.</p>
+                </button>
+            </div>
+
+            <!-- Panel Detallado de la Etapa Seleccionada -->
+            <div id="cascade-detail-panel" class="glass-card rounded-3xl p-6 sm:p-8 border border-cyan-400/30 transition-all duration-300">
+                <!-- Se rellena dinámicamente por JS -->
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MÓDULO 4: CLÍNICA, BIOMARCADORES Y SIMULADOR DE QUELACIÓN             -->
+        <!-- ===================================================================== -->
+        <section id="module-4" class="module-section hidden space-y-10">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Módulo 04 • Medicina Traslacional y Terapéutica</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1">Correlación Clínica, Biomarcadores y Quelación</h2>
+            </div>
+
+            <!-- Tarjetas Clínicas y Biomarcadores -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Clínica 1: SNC / Minamata -->
+                <div class="glass-card interactive-tilt rounded-3xl p-6 border border-pink-500/30 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-pink-500/20 text-pink-300 text-xs font-bold">SNC • Neurotoxicidad</span>
+                            <i class="fa-solid fa-brain text-pink-400 text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Enfermedad de Minamata</h3>
+                        <p class="text-xs text-slate-300 mb-3">
+                            <strong class="text-pink-300">Clínica:</strong> Ataxia cerebelosa, eretismo mercurial (irritabilidad, timidez patológica, temblor), disartria, parestesias distales y constricción concéntrica de campos visuales (visión en túnel).
+                        </p>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            <strong class="text-slate-200">Mecanismo:</strong> Pérdida selectiva de neuronas granulares del cerebelo y corteza calcarina por mimetismo LAT1, estrés oxidativo de selenoenzimas y excitotoxicidad NMDA.
+                        </p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-pink-950/50 border border-pink-500/30">
+                        <span class="text-[11px] font-bold uppercase text-pink-300 block mb-1"><i class="fa-solid fa-vial-circle-check mr-1"></i>Biomarcador Diagnóstico</span>
+                        <p class="text-xs text-white font-medium">Mercurio en <strong>sangre total</strong> (exposición aguda) y <strong>mercurio en cabello</strong> (registro cronológico en exposición crónica a CH<sub>3</sub>Hg<sup>+</sup>).</p>
+                    </div>
+                </div>
+
+                <!-- Clínica 2: Riñón / Tubulopatía -->
+                <div class="glass-card interactive-tilt rounded-3xl p-6 border border-amber-500/30 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold">Riñón • Nefrotoxicidad</span>
+                            <i class="fa-solid fa-droplet text-amber-400 text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Tubulopatía Aguda / Síndrome Nefrótico</h3>
+                        <p class="text-xs text-slate-300 mb-3">
+                            <strong class="text-amber-300">Clínica:</strong> Oliguria, proteinuria tubular de bajo peso molecular, necrosis tubular proximal aguda (NTA) y fallo renal anúrico tras ingestión de sales mercúricas.
+                        </p>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            <strong class="text-slate-200">Mecanismo:</strong> Acumulación de iones Hg<sup>2+</sup> en células epiteliales del túbulo contorneado proximal, peroxidación lipídica e inhibición de bombas Na<sup>+</sup>/K<sup>+</sup>-ATPasa dependientes de -SH.
+                        </p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-amber-950/50 border border-amber-500/30">
+                        <span class="text-[11px] font-bold uppercase text-amber-300 block mb-1"><i class="fa-solid fa-flask-vial mr-1"></i>Biomarcador Diagnóstico</span>
+                        <p class="text-xs text-white font-medium">Mercurio en <strong>orina de 24 horas</strong> (estándar para Hg<sup>0</sup> y Hg<sup>2+</sup>); elevación urinaria de <strong>&beta;<sub>2</sub>-microglobulina</strong> y <strong>KIM-1</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- Clínica 3: Desarrollo Fetal -->
+                <div class="glass-card interactive-tilt rounded-3xl p-6 border border-purple-500/30 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 text-xs font-bold">Embriología • Teratogénesis</span>
+                            <i class="fa-solid fa-baby text-purple-400 text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Teratogénesis y Neurodesarrollo</h3>
+                        <p class="text-xs text-slate-300 mb-3">
+                            <strong class="text-purple-300">Clínica:</strong> Microcefalia congénita, déficit cognitivo severo, parálisis cerebral, convulsiones y diplejía espástica infantil (incluso con madres asintomáticas).
+                        </p>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            <strong class="text-slate-200">Mecanismo:</strong> Cruce placentario masivo de CH<sub>3</sub>Hg-cisteína, desensamblaje del huso mitótico de tubulina y bloqueo de la migración radial neuronal guiada por glía radial.
+                        </p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-purple-950/50 border border-purple-500/30">
+                        <span class="text-[11px] font-bold uppercase text-purple-300 block mb-1"><i class="fa-solid fa-droplet mr-1"></i>Biomarcador Diagnóstico</span>
+                        <p class="text-xs text-white font-medium">Mercurio en <strong>sangre de cordón umbilical</strong> y análisis segmentario de <strong>cabello materno</strong> al momento del parto.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIMULADOR INTERACTIVO DE TRATAMIENTO QUELANTE -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border-2 border-emerald-500/30 relative overflow-hidden">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase mb-2">
+                            <i class="fa-solid fa-gamepad"></i> Simulador Clínico de Quelación Ditiol
+                        </span>
+                        <h3 class="font-display text-2xl font-bold text-white">Toma de Decisiones Farmacológicas</h3>
+                        <p class="text-sm text-slate-300">Analiza el caso clínico del paciente y selecciona el agente quelante ditiol seguro y eficaz.</p>
+                    </div>
+                    <button onclick="nextChelationCase()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/15 transition-all self-start cursor-pointer">
+                        <i class="fa-solid fa-shuffle mr-1.5"></i> Cambiar Caso Clínico
+                    </button>
+                </div>
+
+                <!-- Tarjeta del Paciente Actual -->
+                <div id="patient-case-box" class="bg-slate-950/75 rounded-2xl p-5 border border-white/10 mb-6">
+                    <!-- Rellenado dinámicamente -->
+                </div>
+
+                <!-- Opciones de Quelantes -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <!-- DMSA -->
+                    <button onclick="evaluateChelation('DMSA')" class="text-left p-5 rounded-2xl bg-slate-900/80 hover:bg-emerald-950/50 border border-white/15 hover:border-emerald-400 transition-all cursor-pointer group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-display font-extrabold text-lg text-emerald-400 group-hover:scale-105 transition-transform">DMSA (Succímero)</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">Vía Oral • Hidrófilo</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Ácido dimercaptosuccínico. Ditiol hidrosoluble con baja distribución intracelular profunda; no redistribuye mercurio al cerebro.
+                        </p>
+                    </button>
+
+                    <!-- DMPS -->
+                    <button onclick="evaluateChelation('DMPS')" class="text-left p-5 rounded-2xl bg-slate-900/80 hover:bg-cyan-950/50 border border-white/15 hover:border-cyan-400 transition-all cursor-pointer group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-display font-extrabold text-lg text-cyan-400 group-hover:scale-105 transition-transform">DMPS (Unitiol)</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-semibold">IV / Oral • Hidrófilo</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Ácido 2,3-dimercapto-1-propanosulfónico. Sal sódica hidrosoluble que promueve rápido aclaramiento renal de depósitos extracelulares de Hg<sup>2+</sup>.
+                        </p>
+                    </button>
+
+                    <!-- BAL -->
+                    <button onclick="evaluateChelation('BAL')" class="text-left p-5 rounded-2xl bg-slate-900/80 hover:bg-rose-950/50 border border-white/15 hover:border-rose-400 transition-all cursor-pointer group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-display font-extrabold text-lg text-rose-400 group-hover:scale-105 transition-transform">Dimercaprol (BAL)</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-semibold">IM Oleoso • Lipofílico</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            British Anti-Lewisite. Formulación oleosa hidrofóbica monomérica que forma complejos neutros capaces de cruzar membranas lipídicas.
+                        </p>
+                    </button>
+                </div>
+
+                <!-- Resultado / Alerta Clínica del Simulador -->
+                <div id="chelation-feedback" class="hidden rounded-2xl p-5 border transition-all"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MÓDULO 5: ARENA DE PREGUNTAS Y CASOS CLÍNICOS (QUIZ GAMIFICADO)       -->
+        <!-- ===================================================================== -->
+        <section id="module-5" class="module-section hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Módulo 05 • Evaluación Gamificada</span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1">Arena de Bioquímica y Casos Clínicos</h2>
+                </div>
+
+                <!-- Marcadores de Puntuación y Racha -->
+                <div class="flex items-center gap-3">
+                    <div class="glass-card px-4 py-2 rounded-2xl border border-amber-400/30 flex items-center gap-2">
+                        <i class="fa-solid fa-star text-amber-400"></i>
+                        <div>
+                            <span class="text-[10px] uppercase text-slate-400 block leading-none">Puntos</span>
+                            <span id="quiz-score" class="font-display font-bold text-base text-white">0</span>
+                        </div>
+                    </div>
+                    <div class="glass-card px-4 py-2 rounded-2xl border border-pink-500/30 flex items-center gap-2">
+                        <i class="fa-solid fa-fire text-pink-500"></i>
+                        <div>
+                            <span class="text-[10px] uppercase text-slate-400 block leading-none">Racha</span>
+                            <span id="quiz-streak" class="font-display font-bold text-base text-pink-400">0x</span>
+                        </div>
+                    </div>
+                    <button onclick="initQuiz()" class="p-3 rounded-2xl glass-card hover:bg-white/15 border border-white/15 text-slate-200 transition-all cursor-pointer" title="Reiniciar y mezclar preguntas">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contenedor Activo de Pregunta -->
+            <div id="quiz-container" class="glass-card rounded-3xl p-6 sm:p-8 border border-white/15">
+                <!-- Barra de progreso del quiz -->
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-400 mb-2">
+                    <span id="quiz-question-counter">Pregunta 1 de 10</span>
+                    <span id="quiz-category-badge" class="px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">Toxicocinética</span>
+                </div>
+                <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden mb-6">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-amber-400 to-pink-500 transition-all duration-300" style="width: 10%;"></div>
+                </div>
+
+                <!-- Enunciado -->
+                <h3 id="quiz-question-text" class="font-display text-lg sm:text-2xl font-bold text-white leading-snug mb-6">
+                    Cargando pregunta...
+                </h3>
+
+                <!-- Opciones -->
+                <div id="quiz-options" class="space-y-3">
+                    <!-- Botones generados por JS -->
+                </div>
+
+                <!-- Explicación inmediata -->
+                <div id="quiz-explanation" class="hidden mt-6 p-5 rounded-2xl border">
+                    <!-- Retroalimentación detallada -->
+                </div>
+
+                <!-- Botón Siguiente -->
+                <div class="mt-6 flex justify-end">
+                    <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-6 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-sm shadow-lg transition-all items-center gap-2 cursor-pointer">
+                        <span>Siguiente Pregunta</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pantalla Final de Medalla Desbloqueable -->
+            <div id="quiz-result-screen" class="hidden glass-card rounded-3xl p-8 sm:p-10 text-center border-2 border-amber-400/50 space-y-6">
+                <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-amber-300 via-amber-500 to-orange-600 flex items-center justify-center text-slate-950 text-5xl shadow-2xl shadow-amber-500/40 animate-bounce">
+                    <i class="fa-solid fa-medal"></i>
+                </div>
+                <div>
+                    <span id="medal-badge-label" class="px-4 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-extrabold uppercase tracking-wider border border-amber-400/40">
+                        ¡Medalla Desbloqueada!
+                    </span>
+                    <h3 id="medal-title" class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-3">
+                        Maestro en Toxicología Bioquímica
+                    </h3>
+                    <p id="medal-summary" class="text-slate-300 max-w-xl mx-auto mt-2 text-sm sm:text-base">
+                        Has completado el desafío molecular del mercurio.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4">
+                    <div class="bg-slate-950/70 px-6 py-4 rounded-2xl border border-white/10">
+                        <span class="text-xs text-slate-400 block">Aciertos Totales</span>
+                        <span id="final-correct-count" class="font-display text-2xl font-extrabold text-emerald-400">10 / 10</span>
+                    </div>
+                    <div class="bg-slate-950/70 px-6 py-4 rounded-2xl border border-white/10">
+                        <span class="text-xs text-slate-400 block">Puntuación Final</span>
+                        <span id="final-score-count" class="font-display text-2xl font-extrabold text-amber-400">1000 pts</span>
+                    </div>
+                </div>
+
+                <button onclick="initQuiz()" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/30 transition-all inline-flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-shuffle"></i>
+                    <span>Reiniciar Quiz con Orden Aleatorio</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL INTERACTIVO: ¿CÓMO FUNCIONA LA PLATAFORMA?                      -->
+    <!-- ===================================================================== -->
+    <div id="how-it-works-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="glass-card max-w-2xl w-full rounded-3xl p-6 sm:p-8 border border-cyan-400/40 shadow-2xl relative animate-fadeIn">
+            <button onclick="toggleHowItWorks(false)" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-rose-500/30 text-slate-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer" title="Cerrar guía">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-fuchsia-500/20 border border-fuchsia-400/30 text-fuchsia-300 text-xs font-bold uppercase tracking-wider mb-3">
+                <i class="fa-solid fa-compass"></i> Guía Rápida de Bio-Lab Mercurio
+            </div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">¿Cómo Funciona esta App?</h3>
+            <p class="text-sm text-slate-300 mb-6">Sigue esta ruta interactiva diseñada para dominar la toxicología bioquímica del mercurio paso a paso:</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                <div class="p-4 rounded-2xl bg-cyan-950/40 border border-cyan-400/30">
+                    <div class="flex items-center gap-2.5 mb-1.5">
+                        <span class="w-7 h-7 rounded-lg bg-cyan-500 text-slate-950 font-display font-extrabold text-xs flex items-center justify-center">1</span>
+                        <h4 class="font-display font-bold text-sm text-cyan-300">Tarjetas KPI Volteables</h4>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">Haz clic sobre las 4 tarjetas del Módulo 1 para girarlas y descubrir los fundamentos de afinidad HSAB y mimetismo.</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-pink-950/40 border border-pink-400/30">
+                    <div class="flex items-center gap-2.5 mb-1.5">
+                        <span class="w-7 h-7 rounded-lg bg-pink-500 text-white font-display font-extrabold text-xs flex items-center justify-center">2</span>
+                        <h4 class="font-display font-bold text-sm text-pink-300">Simulador de Barrera (BHE)</h4>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">Alterna entre Hg⁰, Hg²⁺ y CH₃Hg⁺ en el Módulo 2 y pulsa <strong>"Simular Transporte"</strong> para ver la trampa iónica y el canal LAT1.</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-amber-950/40 border border-amber-400/30">
+                    <div class="flex items-center gap-2.5 mb-1.5">
+                        <span class="w-7 h-7 rounded-lg bg-amber-500 text-slate-950 font-display font-extrabold text-xs flex items-center justify-center">3</span>
+                        <h4 class="font-display font-bold text-sm text-amber-300">Cascada y Quelación</h4>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">Explora los 4 nodos de daño mitocondrial (Módulo 3) y trata pacientes reales evitando el Dimercaprol en metilmercurio (Módulo 4).</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-emerald-950/40 border border-emerald-400/30">
+                    <div class="flex items-center gap-2.5 mb-1.5">
+                        <span class="w-7 h-7 rounded-lg bg-emerald-500 text-slate-950 font-display font-extrabold text-xs flex items-center justify-center">4</span>
+                        <h4 class="font-display font-bold text-sm text-emerald-300">Dr. Selenio y Arena Quiz</h4>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">Pide mnemotecnias al <strong>Dr. Selenio</strong> en la esquina inferior y supera las 10 preguntas del Módulo 5 para ganar tu medalla.</p>
+                </div>
+            </div>
+
+            <div class="flex justify-end">
+                <button onclick="toggleHowItWorks(false)" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-sm shadow-lg transition-all cursor-pointer">
+                    ¡Entendido, explorar laboratorio!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MASCOTA ANIMADA E INTERACTIVA: "DR. SELENIO" (SVG PURO + DIÁLOGO)     -->
+    <!-- ===================================================================== -->
+    <aside id="dr-selenio-widget" class="fixed bottom-4 right-4 z-50 flex flex-col items-end max-w-[92vw] sm:max-w-sm">
+        <!-- Globo de Diálogo Interactivo (Oculto por defecto hasta presionar al Dr. Selenio) -->
+        <div id="mascot-speech-bubble" class="hidden glass-card rounded-2xl p-4 mb-2.5 border border-cyan-400/40 shadow-2xl transition-all duration-300 relative animate-module-enter">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Dr. Selenio (Se • Z=34)
+                </span>
+                <button onclick="toggleMascotBubble()" class="text-slate-400 hover:text-white text-xs px-1.5 py-0.5 rounded hover:bg-white/10 cursor-pointer" title="Cerrar consejo">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <p id="mascot-dialogue" class="text-xs sm:text-[13px] text-slate-100 leading-relaxed mb-3">
+                ¡Hola! Soy el <strong>Dr. Selenio</strong>. Presióname cuando quieras un bio-consejo molecular.
+            </p>
+
+            <div class="flex items-center justify-between gap-2">
+                <button onclick="giveBioTip()" class="btn-shimmer w-full py-2 px-3 rounded-xl bg-gradient-to-r from-amber-500/20 to-pink-500/20 hover:from-amber-500/35 hover:to-pink-500/35 border border-amber-400/40 text-amber-200 font-bold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+                    <span>💡 Otro Bio-Consejo</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Avatar SVG Puro del Dr. Selenio -->
+        <button onclick="interactMascot()" id="mascot-avatar-btn" class="mascot-float relative w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-slate-900/90 border-2 border-cyan-400/60 shadow-xl shadow-cyan-500/30 hover:shadow-cyan-400/60 hover:border-cyan-300 flex items-center justify-center cursor-pointer group focus:outline-none transition-shadow" title="Presiona al Dr. Selenio para ver un Bio-Consejo">
+            <!-- Etiqueta flotante sutil para invitar a presionarlo -->
+            <span class="absolute -top-2 -left-3 px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-pink-500 text-slate-950 font-display font-extrabold text-[10px] shadow-md group-hover:scale-110 transition-transform">
+                💡 Tips
+            </span>
+            <!-- Contenedor de partículas/estrellas de celebración -->
+            <div id="mascot-confetti-burst" class="absolute inset-0 pointer-events-none"></div>
+            
+            <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible">
+                <defs>
+                    <radialGradient id="seCoreGrad" cx="40%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#67e8f9"/>
+                        <stop offset="55%" stop-color="#06b6d4"/>
+                        <stop offset="100%" stop-color="#1d4ed8"/>
+                    </radialGradient>
+                </defs>
+
+                <!-- Órbitas atómicas de Selenio -->
+                <ellipse cx="60" cy="60" rx="52" ry="20" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.45" class="orbit-spin"/>
+                <ellipse cx="60" cy="60" rx="52" ry="20" fill="none" stroke="#f472b6" stroke-width="1.5" stroke-opacity="0.45" transform="rotate(60 60 60)" class="orbit-spin-reverse"/>
+                <ellipse cx="60" cy="60" rx="52" ry="20" fill="none" stroke="#34d399" stroke-width="1.5" stroke-opacity="0.45" transform="rotate(-60 60 60)"/>
+
+                <!-- Electrones brillantes -->
+                <g class="orbit-spin">
+                    <circle cx="112" cy="60" r="3.5" fill="#fef08a"/>
+                    <circle cx="8" cy="60" r="3.5" fill="#67e8f9"/>
+                </g>
+
+                <!-- Bata diminuta de laboratorio -->
+                <path d="M36 82 Q60 92 84 82 L90 106 Q60 112 30 106 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <path d="M60 86 L60 108" stroke="#94a3b8" stroke-width="1.5"/>
+                <!-- Solapas de la bata -->
+                <polygon points="48,84 60,95 53,84" fill="#e2e8f0"/>
+                <polygon points="72,84 60,95 67,84" fill="#e2e8f0"/>
+                <!-- Corbata / detalle bioquímico -->
+                <polygon points="58,86 62,86 61,96 59,96" fill="#ec4899"/>
+
+                <!-- Cuerpo / Núcleo del Átomo de Selenio -->
+                <circle cx="60" cy="58" r="28" fill="url(#seCoreGrad)" stroke="#a5f3fc" stroke-width="2"/>
+                <text x="60" y="39" text-anchor="middle" fill="#ecfeff" font-size="9" font-weight="800" font-family="Outfit">Se</text>
+
+                <!-- Gafas de laboratorio -->
+                <g id="mascot-glasses">
+                    <rect x="41" y="48" width="16" height="12" rx="4" fill="#0f172a" fill-opacity="0.75" stroke="#f8fafc" stroke-width="2"/>
+                    <rect x="63" y="48" width="16" height="12" rx="4" fill="#0f172a" fill-opacity="0.75" stroke="#f8fafc" stroke-width="2"/>
+                    <line x1="57" y1="53" x2="63" y2="53" stroke="#f8fafc" stroke-width="2"/>
+                    <!-- Reflejo en lentes -->
+                    <line x1="44" y1="51" x2="48" y2="56" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+                    <line x1="66" y1="51" x2="70" y2="56" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+                </g>
+
+                <!-- Ojos expresivos -->
+                <g class="mascot-eyes" id="mascot-eyes-group">
+                    <circle cx="49" cy="54" r="2.5" fill="#ffffff"/>
+                    <circle cx="71" cy="54" r="2.5" fill="#ffffff"/>
+                </g>
+
+                <!-- Boca dinámica según estado emocional -->
+                <g id="mascot-mouth">
+                    <!-- Feliz por defecto -->
+                    <path d="M53 68 Q60 75 67 68" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                </g>
+            </svg>
+        </button>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA JAVASCRIPT MODULAR Y COMPLETA                                  -->
+    <!-- ===================================================================== -->
+    <script>
+        /* ---------------------------------------------------------------------
+           1. ESTADO GLOBAL Y DATOS CIENTÍFICOS (BASADOS EN LA PLANTILLA PDF)
+           --------------------------------------------------------------------- */
+        const state = {
+            currentModule: 1,
+            visitedModules: new Set([1]),
+            selectedSpecies: 'Hg0',
+            selectedCascade: 1,
+            currentChelationIndex: 0,
+            bubbleMinimized: true,
+            lastTipIndex: -1,
+            quiz: {
+                questions: [],
+                currentIndex: 0,
+                score: 0,
+                streak: 0,
+                correctCount: 0,
+                answered: false
+            }
+        };
+
+        // Datos de Especies Químicas (Módulo 2)
+        const speciesData = {
+            Hg0: {
+                formula: 'Hg<sup>0</sup>',
+                title: 'Mercurio Elemental (Metálico)',
+                badge: 'Vapor Metálico Liposoluble',
+                colorClass: 'cyan',
+                borderHex: 'rgba(34, 211, 238, 0.45)',
+                subtitle: 'Líquido plateado volátil a temperatura ambiente. Su neutralidad eléctrica y alta liposolubilidad le permiten atravesar membranas lipídicas por difusión simple.',
+                inhVal: '~80%',
+                inhWidth: '80%',
+                giVal: '< 0.01% (Insignificante)',
+                giWidth: '2%',
+                sources: 'Termómetros y esfigmomanómetros rotos, amalgamas dentales, minería aurífera artesanal (amalgamación) e industria cloro-álcali.',
+                dist: 'Cruza membrana alveolar, BHE y placenta. En eritrocitos y cerebro, la <strong>catalasa-peroxidasa</strong> lo oxida a Hg<sup>2+</sup> ("trampa iónica" en SNC).',
+                excretion: 'Espiración pulmonar (como Hg<sup>0</sup>), excreción renal (como Hg<sup>2+</sup> oxidado) y fecal residual.'
+            },
+            Hg2: {
+                formula: 'Hg<sup>+</sup> / Hg<sup>2+</sup>',
+                title: 'Mercurio Inorgánico (Sales Mercurosas y Mercúricas)',
+                badge: 'Catión Hidrófilo Nefrotóxico',
+                colorClass: 'amber',
+                borderHex: 'rgba(251, 191, 36, 0.45)',
+                subtitle: 'Sales iónicas (ej. HgCl₂) con carga neta positiva. Presentan baja liposolubilidad y escasa difusión pasiva a través de la barrera hematoencefálica.',
+                inhVal: 'Baja (Aerosoles industriales)',
+                inhWidth: '15%',
+                giVal: '7% - 15% (y absorción cutánea)',
+                giWidth: '15%',
+                sources: 'Desinfectantes antiguos, baterías, procesos industriales, fungicidas y oxidación enzimática in vivo de Hg<sup>0</sup>.',
+                dist: 'No cruza la BHE eficientemente de forma aguda. Fuerte tropismo por la <strong>corteza renal (túbulos proximales)</strong>; induce síntesis de metalotioneínas.',
+                excretion: 'Principalmente renal (orina de 24 h) y excreción fecal.'
+            },
+            CH3Hg: {
+                formula: 'CH<sub>3</sub>Hg<sup>+</sup>',
+                title: 'Mercurio Orgánico (Metilmercurio)',
+                badge: 'Neurotoxina • Mimetismo LAT1',
+                colorClass: 'pink',
+                borderHex: 'rgba(236, 72, 153, 0.45)',
+                subtitle: 'Originado por biometilación bacteriana anaerobia en sedimentos acuáticos y biomagnificado en peces depredadores de gran tamaño.',
+                inhVal: 'Secundaria (Vapores alquilados)',
+                inhWidth: '20%',
+                giVal: '90% - 95% (Casi completa)',
+                giWidth: '94%',
+                sources: 'Peces carnívoros de gran tamaño (tiburón, pez espada, atún rojo) por biomagnificación marina de mercurio metilado.',
+                dist: 'Forma el aducto <strong>CH<sub>3</sub>Hg-L-cisteína</strong>; imita a la L-metionina y cruza BHE y placenta vía transportador de aminoácidos neutros <strong>LAT1 (SLC7A5)</strong>.',
+                excretion: 'Biliar y fecal (~90%) con intensa recirculación enterohepática; vida media biológica (t<sub>1/2</sub>) de <strong>45 - 70 días</strong>.'
+            }
+        };
+
+        // Datos de la Cascada Molecular (Módulo 3)
+        const cascadeData = {
+            1: {
+                step: 'Etapa 01',
+                title: 'Unión Covalente a Grupos Tiol (-SH) y Selenol (-SeH)',
+                accent: 'cyan',
+                badge: 'Teoría HSAB de Pearson & Bioenergética',
+                summary: 'Según el principio Ácido-Base Duro-Blando (HSAB) de Pearson, los cationes mercúricos (Hg<sup>2+</sup>) y alquilmercúricos (CH<sub>3</sub>Hg<sup>+</sup>) actúan como electrófilos blandos altamente polarizables con predilección extrema por bases blandas: azufre reducido (-SH) y selenio reducido (-SeH).',
+                bullets: [
+                    {
+                        icon: 'fa-atom',
+                        title: 'Superafinidad por Selenocisteína (-SeH)',
+                        desc: 'A pH fisiológico (7.4), el grupo selenol (pKa ≈ 5.2) está desprotonado como selenolatión (-Se⁻), siendo mucho más nucleofílico que el tiol de la cisteína (pKa ≈ 8.3). La afinidad del Hg por -SeH supera en varios órdenes de magnitud a la de los tioles.'
+                    },
+                    {
+                        icon: 'fa-bolt',
+                        title: 'Inactivación de la Piruvato Deshidrogenasa (PDH)',
+                        desc: 'El mercurio forma puentes mercapturo estables con los grupos ditiol del ácido lipoico en el complejo multienzimático PDH, bloqueando la conversión de piruvato en Acetil-CoA y colapsando el ciclo de Krebs y la síntesis de ATP.'
+                    }
+                ],
+                equation: 'R-SH + CH<sub>3</sub>Hg<sup>+</sup> → R-S-HgCH<sub>3</sub> + H<sup>+</sup>  |  E-SeH + Hg<sup>2+</sup> → E-Se-Hg<sup>+</sup> (Inactivación Irreversible)'
+            },
+            2: {
+                step: 'Etapa 02',
+                title: 'Colapso del Sistema Antioxidante y Estrés Oxidativo',
+                accent: 'amber',
+                badge: 'Depleción de GSH & Selenoproteínas',
+                summary: 'El secuestro simultáneo de antioxidantes de bajo peso molecular y selenoenzimas catalíticas deja a la célula indefensa frente a las especies reactivas de oxígeno (ROS).',
+                bullets: [
+                    {
+                        icon: 'fa-shield-halved',
+                        title: 'Depleción Masiva de Glutatión (GSH)',
+                        desc: 'El mercurio reacciona estequiométricamente con el residuo de cisteína del tripéptido glutatión reducido (GSH), formando complejos estables de bis-glutatión mercúrico (GS-Hg-SG) que agotan la reserva redox citoplasmática.'
+                    },
+                    {
+                        icon: 'fa-fire-flame-curved',
+                        title: 'Bloqueo de GPx y TrxR → Peroxidación Lipídica',
+                        desc: 'La inactivación irreversible de la Glutatión Peroxidasa (GPx) y Tiorredoxina Reductasa (TrxR) impide reducir H<sub>2</sub>O<sub>2</sub> y lipoperóxidos. Los radicales hidroxilo (•OH) atacan ácidos grasos poliinsaturados generando Malondialdehído (MDA).'
+                    }
+                ],
+                equation: '2 GSH + Hg<sup>2+</sup> → GS-Hg-SG + 2 H<sup>+</sup>  |  H<sub>2</sub>O<sub>2</sub> + PUFA → Radical •OH → Lipoperoxidación (MDA)'
+            },
+            3: {
+                step: 'Etapa 03',
+                title: 'Disfunción Mitocondrial y Caos del Calcio Intracelular',
+                accent: 'pink',
+                badge: 'Apertura mPTP, Caspasas & Sobrecarga de Ca²⁺',
+                summary: 'La mitocondria actúa como sumidero y amplificador del daño mercúrico: la pérdida del potencial de membrana desencadena la vía intrínseca de la apoptosis.',
+                bullets: [
+                    {
+                        icon: 'fa-battery-empty',
+                        title: 'Bloqueo de Complejos I, II y III + Poro mPTP',
+                        desc: 'La inhibición de la cadena transportadora de electrones fuga electrones al O<sub>2</sub> generando anión superóxido (O<sub>2</sub>•⁻). El estrés redox abre el poro de transición de permeabilidad mitocondrial (mPTP), disipando ΔΨm y liberando Citocromo c al citosol (Apoptosoma → Caspasa-9 → Caspasa-3).'
+                    },
+                    {
+                        icon: 'fa-wave-square',
+                        title: 'Fallo de Bombas Ca²⁺-ATPasa (PMCA y SERCA)',
+                        desc: 'La oxidación de tioles esenciales en las bombas PMCA (membrana plasmática) y SERCA (retículo endoplásmico) provoca una sobrecarga sostenida de [Ca<sup>2+</sup>]<sub>i</sub> libre, activando proteasas destructivas (calpaínas), fosfolipasas A<sub>2</sub> y endonucleasas.'
+                    }
+                ],
+                equation: 'Bloqueo CTE (I-III) → ↑O<sub>2</sub>•⁻ → Apertura mPTP → Citocromo c → Caspasa 9/3 (Apoptosis)'
+            },
+            4: {
+                step: 'Etapa 04',
+                title: 'Neurotoxicidad Específica y Daño al Citoesqueleto',
+                accent: 'emerald',
+                badge: 'Excitotoxicidad NMDA & Despolimerización de Tubulina',
+                summary: 'En el sistema nervioso central y embrionario, el metilmercurio desacopla la homeostasis sináptica astrocito-neurona y destruye la arquitectura microtubular.',
+                bullets: [
+                    {
+                        icon: 'fa-bolt-lightning',
+                        title: 'Excitotoxicidad Glutamatérgica Astrocitaria',
+                        desc: 'El CH<sub>3</sub>Hg<sup>+</sup> inhibe los transportadores astrocitarios de glutamato dependientes de Na<sup>+</sup> (<strong>EAAT1/GLAST</strong> y <strong>EAAT2/GLT-1</strong>) y estimula su exocitosis aberrante. El exceso de glutamato sináptico hiperactiva receptores postsinápticos <strong>NMDA</strong>, inundando la neurona de Ca<sup>2+</sup>.'
+                    },
+                    {
+                        icon: 'fa-diagram-project',
+                        title: 'Despolimerización de Tubulina α/β',
+                        desc: 'La unión covalente a las cisteínas reactivas de los heterodímeros de tubulina α/β desensambla los microtúbulos, deteniendo el transporte axoplásmico rápido y paralizando el huso acromático mitótico (teratogénesis y microcefalia).'
+                    }
+                ],
+                equation: 'Inhibición EAAT1/EAAT2 → ↑↑Glutamato Sináptico → Hiperactivación NMDA → Entrada letal de Ca<sup>2+</sup>'
+            }
+        };
+
+        // Casos Clínicos para el Simulador de Quelación (Módulo 4)
+        const chelationCases = [
+            {
+                id: 1,
+                title: 'Caso Clínico #1: Intoxicación Crónica por Metilmercurio',
+                patient: 'Pescador de 44 años con dieta diaria rica en atún rojo y pez espada.',
+                symptoms: 'Ataxia cerebelosa progresiva, disartria, parestesias en guante y calcetín, y constricción concéntrica del campo visual (visión en túnel).',
+                biomarker: 'Mercurio en cabello: 68 µg/g (Valor ref: < 1 µg/g). Mercurio en sangre total elevado.',
+                species: 'CH3Hg',
+                ideal: ['DMSA'],
+                acceptable: ['DMPS'],
+                contraindicated: 'BAL',
+                explanations: {
+                    DMSA: '¡Excelente elección clínica! El <strong>DMSA (Succímero)</strong> es un ditiol hidrófilo oral de elección para metilmercurio. Al no penetrar profundamente en el espacio intracelular ni formar complejos lipofílicos, quela el mercurio circulante sin redistribuirlo hacia el cerebro.',
+                    DMPS: 'Opción aceptable de segunda línea. El <strong>DMPS</strong> es hidrosoluble y no redistribuye mercurio al SNC, aunque el DMSA oral suele preferirse como primera línea ambulatoria para metilmercurio.',
+                    BAL: '🚨 ¡ALERTA ROJA FARMACOLÓGICA! El <strong>Dimercaprol (BAL)</strong> está <strong>ESTRICTAMENTE CONTRAINDICADO</strong> en intoxicación por metilmercurio (CH<sub>3</sub>Hg<sup>+</sup>). Al ser lipofílico, forma complejos neutros que cruzan la BHE y redistribuyen el mercurio hacia el cerebro, agravando irreversiblemente la encefalopatía tóxica.'
+                }
+            },
+            {
+                id: 2,
+                title: 'Caso Clínico #2: Ingestión Aguda Grave de Sales Mercúricas (HgCl₂)',
+                patient: 'Trabajador químico de 31 años tras ingestión accidental de cloruro mercúrico industrial.',
+                symptoms: 'Gastroenteritis hemorrágica corrosiva, oliguria rápida, proteinuria tubular masiva y necrosis tubular proximal aguda en evolución.',
+                biomarker: 'Mercurio en orina de 24 horas marcadamente elevado + elevación de KIM-1 y β₂-microglobulina.',
+                species: 'Hg2',
+                ideal: ['DMPS'],
+                acceptable: ['DMSA', 'BAL'],
+                contraindicated: null,
+                explanations: {
+                    DMPS: '¡Elección óptima de primera línea! El <strong>DMPS (Unitiol)</strong> parenteral/oral es hidrosoluble y ofrece el aclaramiento renal más rápido y seguro de los depósitos extracelulares de Hg<sup>2+</sup> en intoxicaciones agudas graves por mercurio inorgánico.',
+                    DMSA: 'Buena alternativa terapéutica (especialmente si se tolera la vía oral tras estabilizar el tracto gastrointestinal). El DMSA quela eficazmente el Hg<sup>2+</sup> inorgánico.',
+                    BAL: 'Uso histórico aceptado solo en intoxicaciones agudas potencialmente letales por mercurio inorgánico si no se dispone de DMPS, aunque hoy se prefiere DMPS por su menor toxicidad intrínseca y mayor margen terapéutico.'
+                }
+            },
+            {
+                id: 3,
+                title: 'Caso Clínico #3: Exposición Ocupacional a Vapores de Mercurio Elemental (Hg⁰)',
+                patient: 'Minero artesanal de oro de 29 años que calentó amalgama de mercurio al aire libre sin protección.',
+                symptoms: 'Temblor intencional fino ("temblor del sombrerero"), gingivitis, eretismo mercurial (insomnio, labilidad emocional) y neumonitis química leve.',
+                biomarker: 'Mercurio en orina de 24 horas: 145 µg/L (estándar diagnóstico para Hg<sup>0</sup>).',
+                species: 'Hg0',
+                ideal: ['DMSA', 'DMPS'],
+                acceptable: [],
+                contraindicated: 'BAL',
+                explanations: {
+                    DMSA: '¡Correcto! El <strong>DMSA</strong> hidrosoluble es seguro y eficaz tras la exposición a vapores de Hg<sup>0</sup> (que se oxidan a Hg<sup>2+</sup>), evitando la movilización lipofílica hacia el sistema nervioso central.',
+                    DMPS: '¡Correcto! El <strong>DMPS</strong> promueve eficientemente la excreción urinaria del mercurio oxidado tras inhalación de vapores elementales sin aumentar la carga cerebral.',
+                    BAL: '🚨 ¡CONTRAINDICADO! En exposición a vapores de mercurio elemental (Hg<sup>0</sup>), el <strong>Dimercaprol (BAL)</strong> lipofílico puede incrementar el transporte y redistribución de mercurio hacia el parénquima cerebral, empeorando el eretismo y el temblor cerebeloso.'
+                }
+            }
+        ];
+
+        // Banco de 10 Preguntas para la Arena Quiz (Módulo 5)
+        const baseQuizQuestions = [
+            {
+                category: 'Mimetismo Molecular',
+                question: '¿Qué mecanismo molecular explica que el metilmercurio (CH₃Hg⁺) cruce con alta eficiencia la barrera hematoencefálica (BHE) y la placenta?',
+                options: [
+                    'Difusión pasiva simple debido a su carga eléctrica neutra en plasma',
+                    'Formación del aducto CH₃Hg-L-cisteína que imita a la L-metionina y usa el transportador LAT1 (SLC7A5)',
+                    'Endocitosis mediada por receptores de transferrina en el endotelio capilar',
+                    'Transporte activo secundario acoplado a la bomba Na⁺/K⁺-ATPasa'
+                ],
+                correct: 1,
+                explanation: 'El catión CH₃Hg⁺ se une al grupo tiol de la L-cisteína formando un complejo cuya geometría estérica imita al aminoácido esencial L-metionina, engañando al transportador LAT1.'
+            },
+            {
+                category: 'Toxicocinética (ADME)',
+                question: '¿Cuál es el mecanismo responsable de la "trampa iónica" del mercurio elemental inhalado (Hg⁰) dentro del sistema nervioso central?',
+                options: [
+                    'Su reducción inmediata a mercurio metálico sólido insolubilizado en lisosomas',
+                    'Su oxidación intracelular a catión divalente (Hg²⁺) mediada por la enzima catalasa-peroxidasa',
+                    'Su conjugación con ácido glucurónico en los astrocitos corticales',
+                    'Su unión irreversible al grupo hemo de la citocromo c oxidasa'
+                ],
+                correct: 1,
+                explanation: 'El Hg⁰ cruza la BHE por ser neutro y liposoluble; una vez dentro de eritrocitos y neuronas, la catalasa-peroxidasa lo oxida a Hg²⁺, cuya carga eléctrica le impide volver a cruzar la membrana.'
+            },
+            {
+                category: 'Química de Coordinación (HSAB)',
+                question: 'Según la teoría Ácido-Base Duro-Blando (HSAB) de Pearson, ¿por qué los compuestos mercuriales inactivan selenoenzimas a concentraciones nanomolares?',
+                options: [
+                    'Porque el Hg²⁺ es un ácido duro que forma enlaces iónicos con el oxígeno del selenol',
+                    'Porque el Hg²⁺ y CH₃Hg⁺ son electrófilos blandos y el grupo selenol (-SeH, pKa ≈ 5.2) es una base más blanda y nucleofílica que el tiol (-SH)',
+                    'Porque el selenio oxida al mercurio hasta su estado elemental inerte',
+                    'Porque el mercurio rompe los enlaces peptídicos adyacentes a la selenocisteína'
+                ],
+                correct: 1,
+                explanation: 'La afinidad del mercurio (ácido blando) por el grupo selenol (-SeH) supera en varios órdenes de magnitud a la de los tioles (-SH), debido al menor pKa y mayor polarizabilidad del átomo de selenio.'
+            },
+            {
+                category: 'Bioenergética Celular',
+                question: 'La inhibición del complejo multienzimático Piruvato Deshidrogenasa (PDH) por el mercurio ocurre principalmente porque el metal:',
+                options: [
+                    'Bloquea los grupos ditiol vecinales del cofactor ácido lipoico, impidiendo formar Acetil-CoA',
+                    'Compite con el NAD⁺ en el sitio alostérico de la piruvato quinasa',
+                    'Degrada el ADN mitocondrial que codifica la subunidad E1 de la PDH',
+                    'Quelata el magnesio necesario para la glucólisis anaerobia'
+                ],
+                correct: 0,
+                explanation: 'El mercurio forma anillos quelato estables con los grupos sulfhidrilo (-SH) de la lipoamida en el complejo PDH, frenando la entrada de Acetil-CoA al ciclo de Krebs y provocando caída de ATP.'
+            },
+            {
+                category: 'Estrés Oxidativo',
+                question: '¿Qué consecuencia bioquímica directa produce el secuestro de Glutatión (GSH → GS-Hg-SG) junto con la inhibición de GPx y TrxR?',
+                options: [
+                    'Aumento de la síntesis de superóxido dismutasa citosólica',
+                    'Acumulación de H₂O₂ y radicales hidroxilo (•OH) que desencadenan peroxidación lipídica (MDA)',
+                    'Alcalinización extrema de la matriz mitocondrial',
+                    'Reducción de los niveles intracelulares de malondialdehído (MDA)'
+                ],
+                correct: 1,
+                explanation: 'Sin GSH libre ni selenoenzimas funcionales (Glutatión Peroxidasa y Tiorredoxina Reductasa), el H₂O₂ no se detoxifica, generando radicales •OH que destruyen membranas lipídicas y producen MDA.'
+            },
+            {
+                category: 'Muerte Celular y Mitocondria',
+                question: 'Durante la disfunción mitocondrial inducida por mercurio, ¿qué secuencia de eventos desencadena la apoptosis?',
+                options: [
+                    'Activación de Caspasa-8 → Cierre del poro mPTP → Hiperpolarización de membrana',
+                    'Bloqueo de Complejos I-III → Apertura del poro mPTP → Salida de Citocromo c → Activación de Caspasas 9 y 3',
+                    'Inhibición de la bomba SERCA → Salida de calcio hacia el espacio extracelular → Necrosis',
+                    'Activación de catalasa mitocondrial → Consumo de ATP → Autofagia'
+                ],
+                correct: 1,
+                explanation: 'El estrés redox mitocondrial abre el poro mPTP, disipa el potencial ΔΨm y libera Citocromo c al citosol, ensamblando el apoptosoma que activa sucesivamente a las caspasas 9 y 3.'
+            },
+            {
+                category: 'Neurotoxicidad',
+                question: '¿Cómo provoca el metilmercurio excitotoxicidad glutamatérgica en la hendidura sináptica?',
+                options: [
+                    'Actúa como agonista directo de los receptores GABA-A postsinápticos',
+                    'Inhibe los transportadores astrocitarios de glutamato EAAT1/EAAT2, elevando el glutamato sináptico e hiperactivando receptores NMDA',
+                    'Destruye la enzima acetilcolinesterasa en la placa neuromuscular',
+                    'Bloquea los canales de calcio dependientes de voltaje tipo L en la neurona postsináptica'
+                ],
+                correct: 1,
+                explanation: 'Al bloquear la recaptación astrocitaria vía EAAT1 (GLAST) y EAAT2 (GLT-1) y estimular su liberación, el glutamato acumulado sobreactiva receptores NMDA, causando una entrada letal de Ca²⁺.'
+            },
+            {
+                category: 'Teratogénesis',
+                question: 'La microcefalia y los trastornos severos de migración neuronal en la exposición fetal a metilmercurio se deben en gran medida a:',
+                options: [
+                    'La unión covalente del mercurio a residuos de cisteína de la tubulina α/β, despolimerizando los microtúbulos y el huso mitótico',
+                    'La calcificación prematura de las fontanelas craneales por hipercalcemia materna',
+                    'El bloqueo de la síntesis de hemoglobina fetal en el hígado embrionario',
+                    'La inhibición selectiva de la enzima anhidrasa carbónica placentaria'
+                ],
+                correct: 0,
+                explanation: 'La tubulina heterodimérica posee cisteínas críticas para polimerizar protofilamentos; el mercurio las bloquea, desensamblando microtúbulos y deteniendo la mitosis y migración neuronal radial.'
+            },
+            {
+                category: 'Biomarcadores Diagnósticos',
+                question: 'Para evaluar una exposición crónica a vapores de mercurio elemental (Hg⁰) o sales inorgánicas (Hg²⁺), ¿cuál es el biomarcador diagnóstico estándar?',
+                options: [
+                    'Concentración de mercurio en cabello segmentario',
+                    'Mercurio en orina de 24 horas (junto con marcadores tubulares como β₂-microglobulina y KIM-1)',
+                    'Niveles plasmáticos de bilirrubina indirecta',
+                    'Actividad de pseudocolinesterasa eritrocitaria'
+                ],
+                correct: 1,
+                explanation: 'El mercurio elemental (oxidado a Hg²⁺) y el inorgánico se excretan predominantemente por vía renal, por lo que la orina de 24 h es el estándar de oro, mientras que el cabello refleja exposición crónica a metilmercurio.'
+            },
+            {
+                category: 'Farmacología de Quelación',
+                question: '¿Por qué el Dimercaprol (BAL) está estrictamente contraindicado en el tratamiento de la intoxicación por metilmercurio (CH₃Hg⁺)?',
+                options: [
+                    'Porque precipita en los túbulos renales formando cálculos insolubles de sulfuro de mercurio',
+                    'Porque es lipofílico y forma complejos neutros que redistribuyen el mercurio hacia el sistema nervioso central, agravando la neurotoxicidad',
+                    'Porque carece de grupos tiol en su estructura química',
+                    'Porque induce metahemoglobinemia fulminante en presencia de metilmercurio'
+                ],
+                correct: 1,
+                explanation: 'A diferencia del DMSA y DMPS (hidrófilos), el Dimercaprol (BAL) es liposoluble y facilita el paso de quelatos de metilmercurio a través de la BHE hacia el cerebro.'
+            }
+        ];
+
+        // Bio-Consejos y Mnemotecnias del Dr. Selenio
+        const bioTips = [
+            "💡 ¡Recuerda! El metilmercurio (CH₃Hg⁺) se disfraza de L-metionina uniéndose a L-cisteína para engañar al transportador LAT1 y entrar al cerebro.",
+            "🚨 ¡Regla de oro clínica! Jamás uses Dimercaprol (BAL) para metilmercurio o vapores de Hg⁰, o redistribuirás el tóxico directo hacia el cerebro. Usa DMSA o DMPS.",
+            "🧪 Mnemotecnia HSAB: Mercurio es un ácido BLANDO; Azufre (-SH) y Selenio (-SeH) son bases BLANDAS. ¡Blando con blando forman un enlace covalente casi irrompible!",
+            "🛡️ ¿Por qué me llamo Dr. Selenio? Porque el grupo selenol (-SeH) de la Glutatión Peroxidasa (GPx) tiene una afinidad por el Hg miles de veces mayor que los tioles.",
+            "🧠 'Trampa Iónica': El Hg⁰ entra al cerebro como un fantasma neutro liposoluble, pero la enzima catalasa lo oxida a Hg²⁺ y le pone carga... ¡quedando atrapado de por vida!",
+            "🐟 Biomagnificación: El metilmercurio se absorbe en un 90-95% en el intestino y tiene una vida media de 45 a 70 días por su recirculación enterohepática.",
+            "🔬 Biomarcadores clave: Cabello = Metilmercurio crónico; Orina de 24h = Mercurio elemental (Hg⁰) e inorgánico (Hg²⁺); Cordón umbilical = Exposición fetal."
+        ];
+
+        const moduleDialogues = {
+            1: "¡Bienvenido al Bio-Lab! Haz clic en las 4 tarjetas KPI para voltearlas y descubrir los pilares moleculares de la toxicidad del mercurio.",
+            2: "Explora las 3 formas químicas del mercurio y presiona 'Simular Transporte' para ver cómo cruzan (o rebotan en) la Barrera Hematoencefálica.",
+            3: "Haz clic en cada una de las 4 etapas de la cascada molecular para analizar cómo el mercurio colapsa las mitocondrias y el citoesqueleto.",
+            4: "Revisa los biomarcadores clínicos y pon a prueba tu criterio médico eligiendo el quelante ditiol correcto sin mandar mercurio al cerebro.",
+            5: "¡Hora de la verdad en la Arena Quiz! Cada acierto suma puntos y aumenta tu racha. ¡Demuestra que eres un Maestro en Toxicología!"
+        };
+
+        /* ---------------------------------------------------------------------
+           2. NAVEGACIÓN ENTRE MÓDULOS Y PROGRESO
+           --------------------------------------------------------------------- */
+        function switchModule(modNum) {
+            state.currentModule = modNum;
+            state.visitedModules.add(modNum);
+
+            // Ocultar todos los módulos y mostrar el seleccionado con animación
+            document.querySelectorAll('.module-section').forEach(sec => {
+                sec.classList.add('hidden');
+                sec.classList.remove('animate-module-enter');
+            });
+            const activeSec = document.getElementById(`module-${modNum}`);
+            if (activeSec) {
+                activeSec.classList.remove('hidden');
+                void activeSec.offsetWidth; // Reiniciar animación CSS
+                activeSec.classList.add('animate-module-enter');
+            }
+
+            // Actualizar estilos de botones píldora
+            document.querySelectorAll('.nav-pill').forEach((btn, idx) => {
+                const num = idx + 1;
+                if (num === modNum) {
+                    btn.className = 'nav-pill active whitespace-nowrap px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center gap-1.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-md shadow-cyan-500/25 scale-105';
+                } else {
+                    btn.className = 'nav-pill whitespace-nowrap px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-all duration-300 flex items-center gap-1.5';
+                }
+            });
+
+            // Calcular y actualizar progreso de aprendizaje
+            const progressPct = Math.round((state.visitedModules.size / 5) * 100);
+            document.getElementById('learning-progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('progress-text-mobile').textContent = `${progressPct}%`;
+            document.getElementById('progress-text-desktop').textContent = `${progressPct}%`;
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* ---------------------------------------------------------------------
+           3. MÓDULO 2: SELECTOR DE ESPECIES Y SIMULADOR BHE SVG
+           --------------------------------------------------------------------- */
+        let simAnimationFrame = null;
+
+        function selectSpecies(spKey) {
+            state.selectedSpecies = spKey;
+            const data = speciesData[spKey];
+
+            // Actualizar estilos de botones
+            ['Hg0', 'Hg2', 'CH3Hg'].forEach(key => {
+                const btn = document.getElementById(`btn-species-${key}`);
+                if (key === spKey) {
+                    const bgMap = { Hg0: 'bg-cyan-500 text-slate-950 shadow-cyan-500/30', Hg2: 'bg-amber-500 text-slate-950 shadow-amber-500/30', CH3Hg: 'bg-pink-500 text-white shadow-pink-500/30' };
+                    btn.className = `species-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-lg cursor-pointer ${bgMap[key]}`;
+                } else {
+                    btn.className = 'species-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-300 hover:bg-white/10 cursor-pointer';
+                }
+            });
+
+            // Actualizar tarjeta ADME
+            const card = document.getElementById('adme-card');
+            card.style.borderColor = data.borderHex;
+
+            const badgeColors = {
+                cyan: 'bg-cyan-500/20 text-cyan-300 border-cyan-400/30',
+                amber: 'bg-amber-500/20 text-amber-300 border-amber-400/30',
+                pink: 'bg-pink-500/20 text-pink-300 border-pink-400/30'
+            };
+            const textColors = { cyan: 'text-cyan-400', amber: 'text-amber-400', pink: 'text-pink-400' };
+
+            const badgeEl = document.getElementById('adme-badge');
+            badgeEl.className = `px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ${badgeColors[data.colorClass]}`;
+            badgeEl.textContent = data.badge;
+
+            const formulaEl = document.getElementById('adme-formula');
+            formulaEl.className = `font-display text-2xl font-extrabold ${textColors[data.colorClass]}`;
+            formulaEl.innerHTML = data.formula;
+
+            document.getElementById('adme-title').textContent = data.title;
+            document.getElementById('adme-subtitle').textContent = data.subtitle;
+            document.getElementById('abs-inh-val').textContent = data.inhVal;
+            document.getElementById('abs-inh-bar').style.width = data.inhWidth;
+            document.getElementById('abs-gi-val').textContent = data.giVal;
+            document.getElementById('abs-gi-bar').style.width = data.giWidth;
+            document.getElementById('adme-sources').innerHTML = data.sources;
+            document.getElementById('adme-dist').innerHTML = data.dist;
+            document.getElementById('adme-excretion').innerHTML = data.excretion;
+
+            // Resetear escenario SVG de BHE
+            resetBBEScene(spKey);
+        }
+
+        function resetBBEScene(spKey) {
+            if (simAnimationFrame) cancelAnimationFrame(simAnimationFrame);
+            const particle = document.getElementById('sim-particle');
+            const circle = document.getElementById('particle-circle');
+            const label = document.getElementById('particle-label');
+            const cysteine = document.getElementById('sim-cysteine');
+            const catalase = document.getElementById('svg-catalase');
+            const kidney = document.getElementById('svg-kidney');
+            const statusText = document.getElementById('sim-status-text');
+
+            cysteine.setAttribute('opacity', '0');
+            catalase.setAttribute('opacity', spKey === 'Hg0' ? '0.95' : '0.25');
+            kidney.setAttribute('opacity', spKey === 'Hg2' ? '0.95' : '0.2');
+
+            if (spKey === 'Hg0') {
+                particle.setAttribute('transform', 'translate(110, 265)');
+                circle.setAttribute('fill', '#06b6d4');
+                label.setAttribute('fill', '#0f172a');
+                label.textContent = 'Hg⁰';
+                statusText.innerHTML = 'Listo: Presiona <strong>"Simular Transporte"</strong> para ver cómo el <strong>Hg⁰</strong> liposoluble difunde por la membrana y es oxidado por la catalasa.';
+            } else if (spKey === 'Hg2') {
+                particle.setAttribute('transform', 'translate(110, 80)');
+                circle.setAttribute('fill', '#f59e0b');
+                label.setAttribute('fill', '#0f172a');
+                label.textContent = 'Hg²⁺';
+                statusText.innerHTML = 'Listo: Presiona <strong>"Simular Transporte"</strong> para ver qué sucede cuando el catión hidrófilo <strong>Hg²⁺</strong> intenta cruzar la BHE.';
+            } else {
+                particle.setAttribute('transform', 'translate(110, 170)');
+                circle.setAttribute('fill', '#ec4899');
+                label.setAttribute('fill', '#ffffff');
+                label.textContent = 'CH₃Hg⁺';
+                statusText.innerHTML = 'Listo: Presiona <strong>"Simular Transporte"</strong> para ver el mimetismo molecular del <strong>CH₃Hg⁺</strong> con L-cisteína a través del canal <strong>LAT1</strong>.';
+            }
+        }
+
+        function runBBESimulation() {
+            if (simAnimationFrame) cancelAnimationFrame(simAnimationFrame);
+            const spKey = state.selectedSpecies;
+            const particle = document.getElementById('sim-particle');
+            const circle = document.getElementById('particle-circle');
+            const label = document.getElementById('particle-label');
+            const cysteine = document.getElementById('sim-cysteine');
+            const statusText = document.getElementById('sim-status-text');
+
+            let startTime = null;
+            const duration = 2600; // ms
+
+            function animateStep(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const elapsed = timestamp - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+
+                if (spKey === 'Hg0') {
+                    // Hg0 cruza por membrana lipídica inferior (y=265) hacia cerebro (x=555) y se oxida a Hg2+
+                    const x = 110 + (445 * progress);
+                    const y = 265 - Math.sin(progress * Math.PI) * 18;
+                    particle.setAttribute('transform', `translate(${x}, ${y})`);
+
+                    if (progress >= 0.72) {
+                        circle.setAttribute('fill', '#f59e0b');
+                        label.setAttribute('fill', '#0f172a');
+                        label.textContent = 'Hg²⁺';
+                        statusText.innerHTML = '⚡ <strong>¡Trampa Iónica Activada!</strong> El Hg⁰ cruzó por liposolubilidad y la <strong>catalasa-peroxidasa</strong> lo oxidó a <strong>Hg²⁺</strong>, quedando atrapado en el parénquima cerebral.';
+                    } else {
+                        statusText.innerHTML = 'Difundiendo pasivamente a través de la bicapa lipídica endotelial gracias a su carga neutra...';
+                    }
+                } else if (spKey === 'Hg2') {
+                    // Hg2+ intenta cruzar en y=80, rebota en x=250 y desciende al riñón (x=135, y=220)
+                    let x, y;
+                    if (progress < 0.45) {
+                        const p = progress / 0.45;
+                        x = 110 + (138 * p);
+                        y = 80;
+                        statusText.innerHTML = 'El ion hidrófilo <strong>Hg²⁺</strong> se aproxima a las uniones estrechas de la Barrera Hematoencefálica...';
+                    } else {
+                        const p = (progress - 0.45) / 0.55;
+                        x = 248 - (113 * p);
+                        y = 80 + (142 * p);
+                        statusText.innerHTML = '🛡️ <strong>¡Bloqueado por la BHE!</strong> Por su carga eléctrica e hidrofilia, <strong>Hg²⁺</strong> rebota y se acumula preferentemente en el <strong>túbulo proximal renal</strong>.';
+                    }
+                    particle.setAttribute('transform', `translate(${x}, ${y})`);
+                } else if (spKey === 'CH3Hg') {
+                    // CH3Hg+ se une a L-cisteína y cruza triunfante por canal LAT1 (y=170) hacia el cerebro (x=555)
+                    const x = 110 + (445 * progress);
+                    const y = 170;
+                    particle.setAttribute('transform', `translate(${x}, ${y})`);
+                    label.setAttribute('fill', '#ffffff');
+
+                    if (progress > 0.12 && progress < 0.68) {
+                        cysteine.setAttribute('opacity', '1');
+                        cysteine.setAttribute('transform', `translate(${x}, 130)`);
+                        statusText.innerHTML = '🎭 <strong>Mimetismo Molecular:</strong> El aducto <strong>CH₃Hg-L-cisteína</strong> imita a la L-metionina y engaña al transportador <strong>LAT1 (SLC7A5)</strong>...';
+                    } else if (progress >= 0.68) {
+                        cysteine.setAttribute('opacity', '0');
+                        statusText.innerHTML = '🧠 <strong>¡Invasión Neurotóxica Completada!</strong> El metilmercurio ha cruzado la BHE (o placenta) mediante transporte activo LAT1.';
+                    }
+                }
+
+                if (progress < 1) {
+                    simAnimationFrame = requestAnimationFrame(animateStep);
+                }
+            }
+
+            simAnimationFrame = requestAnimationFrame(animateStep);
+        }
+
+        /* ---------------------------------------------------------------------
+           4. MÓDULO 3: CASCADA MOLECULAR INTERACTIVA (4 ETAPAS)
+           --------------------------------------------------------------------- */
+        function selectCascadeStep(stepNum) {
+            state.selectedCascade = stepNum;
+            const data = cascadeData[stepNum];
+
+            const borderColors = {
+                1: 'border-cyan-400 bg-cyan-950/40',
+                2: 'border-amber-400 bg-amber-950/40',
+                3: 'border-pink-400 bg-pink-950/40',
+                4: 'border-emerald-400 bg-emerald-950/40'
+            };
+
+            // Resaltar nodo activo
+            [1, 2, 3, 4].forEach(num => {
+                const node = document.getElementById(`cascade-node-${num}`);
+                if (num === stepNum) {
+                    node.className = `cascade-node interactive-tilt text-left p-5 rounded-3xl glass-card border-2 transition-all cursor-pointer relative ${borderColors[num]}`;
+                } else {
+                    node.className = 'cascade-node interactive-tilt text-left p-5 rounded-3xl glass-card border border-white/15 hover:border-white/40 transition-all cursor-pointer relative opacity-80 hover:opacity-100';
+                }
+            });
+
+            const accentBadge = {
+                cyan: 'bg-cyan-500/20 text-cyan-300 border-cyan-400/30',
+                amber: 'bg-amber-500/20 text-amber-300 border-amber-400/30',
+                pink: 'bg-pink-500/20 text-pink-300 border-pink-400/30',
+                emerald: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30'
+            };
+
+            const iconText = {
+                cyan: 'text-cyan-400',
+                amber: 'text-amber-400',
+                pink: 'text-pink-400',
+                emerald: 'text-emerald-400'
+            };
+
+            const panel = document.getElementById('cascade-detail-panel');
+            panel.classList.remove('animate-module-enter');
+            void panel.offsetWidth;
+            panel.classList.add('animate-module-enter');
+            panel.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span class="px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ${accentBadge[data.accent]}">
+                        ${data.step} • ${data.badge}
+                    </span>
+                    <div class="flex gap-2">
+                        ${stepNum > 1 ? `<button onclick="selectCascadeStep(${stepNum - 1})" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold cursor-pointer"><i class="fa-solid fa-arrow-left mr-1"></i>Anterior</button>` : ''}
+                        ${stepNum < 4 ? `<button onclick="selectCascadeStep(${stepNum + 1})" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold cursor-pointer">Siguiente<i class="fa-solid fa-arrow-right ml-1"></i></button>` : ''}
+                    </div>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-3">${data.title}</h3>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">${data.summary}</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    ${data.bullets.map(b => `
+                        <div class="p-4 rounded-2xl bg-slate-950/60 border border-white/10">
+                            <h4 class="font-display font-bold text-base text-white mb-2 flex items-center gap-2">
+                                <i class="fa-solid ${b.icon} ${iconText[data.accent]}"></i>
+                                <span>${b.title}</span>
+                            </h4>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${b.desc}</p>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-950/90 border border-white/15 font-mono text-xs sm:text-sm text-center text-cyan-200 overflow-x-auto">
+                    ${data.equation}
+                </div>
+            `;
+        }
+
+        /* ---------------------------------------------------------------------
+           5. MÓDULO 4: SIMULADOR DE TRATAMIENTO QUELANTE
+           --------------------------------------------------------------------- */
+        function renderChelationCase() {
+            const c = chelationCases[state.currentChelationIndex];
+            const box = document.getElementById('patient-case-box');
+            const feedback = document.getElementById('chelation-feedback');
+            feedback.classList.add('hidden');
+
+            box.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h4 class="font-display text-lg sm:text-xl font-bold text-emerald-300">${c.title}</h4>
+                    <span class="text-xs font-bold px-3 py-1 rounded-full bg-white/10 text-slate-200">Paciente ${state.currentChelationIndex + 1} de ${chelationCases.length}</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                    <div class="p-3 rounded-xl bg-white/5">
+                        <span class="text-[11px] font-bold uppercase text-slate-400 block mb-1">Antecedente / Exposición</span>
+                        <p class="text-slate-200">${c.patient}</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white/5">
+                        <span class="text-[11px] font-bold uppercase text-slate-400 block mb-1">Cuadro Clínico</span>
+                        <p class="text-slate-200">${c.symptoms}</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white/5">
+                        <span class="text-[11px] font-bold uppercase text-slate-400 block mb-1">Biomarcador Clave</span>
+                        <p class="text-amber-300 font-medium">${c.biomarker}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function evaluateChelation(agent) {
+            const c = chelationCases[state.currentChelationIndex];
+            const feedback = document.getElementById('chelation-feedback');
+            feedback.classList.remove('hidden');
+
+            if (c.contraindicated === agent) {
+                feedback.className = 'rounded-2xl p-5 border-2 border-rose-500 bg-rose-950/75 text-rose-100 text-sm leading-relaxed animate-pulse';
+                feedback.innerHTML = `<div class="flex items-start gap-3"><i class="fa-solid fa-triangle-exclamation text-rose-400 text-2xl mt-0.5"></i><div>${c.explanations[agent]}</div></div>`;
+                setMascotMood('shocked');
+            } else if (c.ideal.includes(agent)) {
+                feedback.className = 'rounded-2xl p-5 border-2 border-emerald-400 bg-emerald-950/70 text-emerald-100 text-sm leading-relaxed animate-module-enter';
+                feedback.innerHTML = `<div class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-emerald-400 text-2xl mt-0.5"></i><div>${c.explanations[agent]}</div></div>`;
+                setMascotMood('celebrate');
+                triggerConfettiBurst();
+            } else {
+                feedback.className = 'rounded-2xl p-5 border-2 border-amber-400 bg-amber-950/70 text-amber-100 text-sm leading-relaxed animate-module-enter';
+                feedback.innerHTML = `<div class="flex items-start gap-3"><i class="fa-solid fa-circle-info text-amber-400 text-2xl mt-0.5"></i><div>${c.explanations[agent]}</div></div>`;
+                setMascotMood('happy');
+            }
+        }
+
+        function nextChelationCase() {
+            state.currentChelationIndex = (state.currentChelationIndex + 1) % chelationCases.length;
+            renderChelationCase();
+        }
+
+        function shuffleArray(array) {
+            const arr = array.slice();
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function initQuiz() {
+            state.quiz.questions = shuffleArray(baseQuizQuestions);
+            state.quiz.currentIndex = 0;
+            state.quiz.score = 0;
+            state.quiz.streak = 0;
+            state.quiz.correctCount = 0;
+            state.quiz.answered = false;
+
+            document.getElementById('quiz-score').textContent = '0';
+            document.getElementById('quiz-streak').textContent = '0x';
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const qObj = state.quiz.questions[state.quiz.currentIndex];
+            state.quiz.answered = false;
+
+            document.getElementById('quiz-question-counter').textContent = `Pregunta ${state.quiz.currentIndex + 1} de ${state.quiz.questions.length}`;
+            document.getElementById('quiz-category-badge').textContent = qObj.category;
+            document.getElementById('quiz-progress-bar').style.width = `${((state.quiz.currentIndex + 1) / state.quiz.questions.length) * 100}%`;
+            document.getElementById('quiz-question-text').textContent = qObj.question;
+
+            const expBox = document.getElementById('quiz-explanation');
+            expBox.classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.remove('inline-flex');
+
+            const optionsContainer = document.getElementById('quiz-options');
+            const letters = ['A', 'B', 'C', 'D'];
+            optionsContainer.innerHTML = qObj.options.map((opt, idx) => `
+                <button onclick="handleQuizAnswer(${idx})" id="quiz-opt-${idx}" class="w-full text-left p-4 rounded-2xl bg-slate-900/75 hover:bg-white/10 border border-white/15 transition-all flex items-center gap-3.5 cursor-pointer group">
+                    <span class="w-8 h-8 rounded-xl bg-white/10 group-hover:bg-cyan-500 group-hover:text-slate-950 font-display font-bold text-sm flex items-center justify-center shrink-0 transition-colors">
+                        ${letters[idx]}
+                    </span>
+                    <span class="text-sm sm:text-base text-slate-200 font-medium">${opt}</span>
+                </button>
+            `).join('');
+        }
+
+        function handleQuizAnswer(selectedIdx) {
+            if (state.quiz.answered) return;
+            state.quiz.answered = true;
+
+            const qObj = state.quiz.questions[state.quiz.currentIndex];
+            const isCorrect = selectedIdx === qObj.correct;
+
+            // Deshabilitar botones y colorear
+            qObj.options.forEach((_, idx) => {
+                const btn = document.getElementById(`quiz-opt-${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('cursor-pointer', 'hover:bg-white/10');
+
+                if (idx === qObj.correct) {
+                    btn.className = 'w-full text-left p-4 rounded-2xl bg-emerald-950/80 border-2 border-emerald-400 flex items-center gap-3.5 text-emerald-100';
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.className = 'w-full text-left p-4 rounded-2xl bg-rose-950/80 border-2 border-rose-500 flex items-center gap-3.5 text-rose-100';
+                } else {
+                    btn.className = 'w-full text-left p-4 rounded-2xl bg-slate-900/40 border border-white/5 flex items-center gap-3.5 opacity-50';
+                }
+            });
+
+            const expBox = document.getElementById('quiz-explanation');
+            expBox.classList.remove('hidden');
+
+            if (isCorrect) {
+                state.quiz.streak += 1;
+                state.quiz.correctCount += 1;
+                const bonus = (state.quiz.streak - 1) * 20;
+                state.quiz.score += 100 + bonus;
+
+                expBox.className = 'mt-6 p-5 rounded-2xl border border-emerald-400/50 bg-emerald-950/50 text-emerald-100 text-sm leading-relaxed';
+                expBox.innerHTML = `<strong class="text-emerald-300 block mb-1"><i class="fa-solid fa-check-circle mr-1.5"></i>¡Respuesta Correcta! (+${100 + bonus} pts)</strong>${qObj.explanation}`;
+
+                updateMascotSpeech(`🌟 ¡Brillante! Racha actual: ${state.quiz.streak}x. ¡Dominas la toxicología molecular!`, 'celebrate');
+                triggerConfettiBurst();
+            } else {
+                state.quiz.streak = 0;
+                expBox.className = 'mt-6 p-5 rounded-2xl border border-rose-500/50 bg-rose-950/50 text-rose-100 text-sm leading-relaxed';
+                expBox.innerHTML = `<strong class="text-rose-300 block mb-1"><i class="fa-solid fa-circle-xmark mr-1.5"></i>Respuesta Incorrecta</strong>${qObj.explanation}`;
+
+                updateMascotSpeech("🔬 ¡Buen intento! Lee la explicación bioquímica para reforzar ese mecanismo.", 'shocked');
+            }
+
+            document.getElementById('quiz-score').textContent = state.quiz.score;
+            document.getElementById('quiz-streak').textContent = `${state.quiz.streak}x`;
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.classList.remove('hidden');
+            nextBtn.classList.add('inline-flex');
+            nextBtn.querySelector('span').textContent = state.quiz.currentIndex < state.quiz.questions.length - 1 ? 'Siguiente Pregunta' : 'Ver Medalla Final';
+        }
+
+        function nextQuizQuestion() {
+            if (state.quiz.currentIndex < state.quiz.questions.length - 1) {
+                state.quiz.currentIndex += 1;
+                renderQuizQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            const resScreen = document.getElementById('quiz-result-screen');
+            resScreen.classList.remove('hidden');
+
+            const total = state.quiz.questions.length;
+            const correct = state.quiz.correctCount;
+            document.getElementById('final-correct-count').textContent = `${correct} / ${total}`;
+            document.getElementById('final-score-count').textContent = `${state.quiz.score} pts`;
+
+            const titleEl = document.getElementById('medal-title');
+            const sumEl = document.getElementById('medal-summary');
+
+            if (correct >= 8) {
+                titleEl.textContent = 'Maestro en Toxicología Bioquímica';
+                sumEl.textContent = '¡Extraordinario! Dominas a la perfección la química de coordinación HSAB, la toxicocinética del mercurio y la terapia de quelación ditiol.';
+                triggerConfettiBurst();
+            } else if (correct >= 5) {
+                titleEl.textContent = 'Investigador Junior en Bio-Lab';
+                sumEl.textContent = '¡Muy buen trabajo! Comprendes los fundamentos clave de la toxicidad del mercurio. Repasa los módulos para alcanzar la maestría absoluta.';
+            } else {
+                titleEl.textContent = 'Aprendiz de Laboratorio Molecular';
+                sumEl.textContent = '¡Sigue explorando! Revisa los simuladores de BHE y la cascada mitocondrial para fortalecer tus conocimientos.';
+            }
+        }
+
+        /* ---------------------------------------------------------------------
+           7. MASCOTA INTERACTIVA: DR. SELENIO (EXPRESIONES, CONSEJOS, CONFETI)
+           --------------------------------------------------------------------- */
+        function setMascotMood(mood = 'happy') {
+            const mouth = document.getElementById('mascot-mouth');
+            if (!mouth) return;
+
+            if (mood === 'celebrate') {
+                mouth.innerHTML = `<path d="M51 66 Q60 78 69 66 Z" fill="#f43f5e" stroke="#ffffff" stroke-width="1.8"/>`;
+            } else if (mood === 'shocked') {
+                mouth.innerHTML = `<circle cx="60" cy="70" r="4.5" fill="#0f172a" stroke="#ffffff" stroke-width="2"/>`;
+            } else {
+                mouth.innerHTML = `<path d="M53 68 Q60 75 67 68" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>`;
+            }
+        }
+
+        function updateMascotSpeech(text, mood = 'happy') {
+            const bubble = document.getElementById('mascot-speech-bubble');
+            const dialogue = document.getElementById('mascot-dialogue');
+
+            bubble.classList.remove('hidden');
+            state.bubbleMinimized = false;
+            dialogue.innerHTML = text;
+            setMascotMood(mood);
+        }
+
+        function giveBioTip() {
+            let nextIdx;
+            do {
+                nextIdx = Math.floor(Math.random() * bioTips.length);
+            } while (nextIdx === state.lastTipIndex && bioTips.length > 1);
+            state.lastTipIndex = nextIdx;
+            updateMascotSpeech(bioTips[nextIdx], 'happy');
+        }
+
+        function toggleMascotBubble() {
+            const bubble = document.getElementById('mascot-speech-bubble');
+            state.bubbleMinimized = !state.bubbleMinimized;
+            bubble.classList.toggle('hidden', state.bubbleMinimized);
+        }
+
+        function interactMascot() {
+            const avatarBtn = document.getElementById('mascot-avatar-btn');
+            if (avatarBtn) {
+                avatarBtn.classList.remove('animate-pop');
+                void avatarBtn.offsetWidth;
+                avatarBtn.classList.add('animate-pop');
+            }
+            giveBioTip();
+        }
+
+        function triggerConfettiBurst() {
+            const container = document.getElementById('mascot-confetti-burst');
+            if (!container) return;
+
+            const colors = ['#06b6d4', '#ec4899', '#f59e0b', '#10b981', '#a855f7', '#fef08a'];
+            const shapes = ['★', '✦', '●', '◆'];
+
+            for (let i = 0; i < 18; i++) {
+                const particle = document.createElement('span');
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const shape = shapes[Math.floor(Math.random() * shapes.length)];
+                const angle = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.4;
+                const distance = 45 + Math.random() * 55;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance - 15;
+
+                particle.textContent = shape;
+                particle.style.position = 'absolute';
+                particle.style.left = '50%';
+                particle.style.top = '50%';
+                particle.style.color = color;
+                particle.style.fontSize = `${10 + Math.random() * 8}px`;
+                particle.style.fontWeight = 'bold';
+                particle.style.pointerEvents = 'none';
+                particle.style.userSelect = 'none';
+                particle.style.transform = 'translate(-50%, -50%) scale(0.4)';
+                particle.style.opacity = '1';
+                particle.style.transition = 'transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.75s ease-out';
+
+                container.appendChild(particle);
+
+                requestAnimationFrame(() => {
+                    particle.style.transform = `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(1.1) rotate(${Math.random() * 180}deg)`;
+                    particle.style.opacity = '0';
+                });
+
+                setTimeout(() => {
+                    particle.remove();
+                }, 800);
+            }
+        }
+
+        function toggleHowItWorks(show) {
+            const modal = document.getElementById('how-it-works-modal');
+            if (show) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        /* ---------------------------------------------------------------------
+           8. CANVAS DE PARTÍCULAS MOLECULARES EN EL FONDO (RESPONSIVO)
+           --------------------------------------------------------------------- */
+        function initParticleCanvas() {
+            const canvas = document.getElementById('bg-particles');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            const palette = ['#06b6d4', '#ec4899', '#f59e0b', '#10b981', '#8b5cf6'];
+            const count = Math.min(45, Math.floor(window.innerWidth / 28));
+
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: (Math.random() - 0.5) * 0.45,
+                    r: 2 + Math.random() * 3,
+                    color: palette[i % palette.length]
+                });
+            }
+
+            function drawParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+
+                    // Enlaces covalentes visuales entre partículas cercanas
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dx = p.x - p2.x;
+                        const dy = p.y - p2.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 130) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.strokeStyle = `rgba(148, 163, 184, ${0.18 * (1 - dist / 130)})`;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(drawParticles);
+            }
+            drawParticles();
+        }
+
+        /* ---------------------------------------------------------------------
+           9. INICIALIZACIÓN AL CARGAR LA VENTANA
+           --------------------------------------------------------------------- */
+        window.onload = function () {
+            initParticleCanvas();
+            selectSpecies('Hg0');
+            selectCascadeStep(1);
+            renderChelationCase();
+            initQuiz();
+        };
+    </script>
+</body>
+</html>
