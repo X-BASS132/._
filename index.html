@@ -221,7 +221,87 @@
         }
     </style>
 </head>
-<body class="relative selection:bg-pink-500 selection:text-white">
+<body class="relative selection:bg-pink-500 selection:text-white overflow-hidden">
+
+    <!-- ===================================================================== -->
+    <!-- PANTALLA DE PRESENTACIÓN (SPLASH SCREEN AL ABRIR)                     -->
+    <!-- ===================================================================== -->
+    <div id="intro-overlay" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-xl transition-opacity duration-500">
+        <div class="glass-card max-w-2xl w-full rounded-3xl p-6 sm:p-10 border border-cyan-400/40 shadow-2xl shadow-cyan-500/20 text-center relative overflow-hidden animate-module-enter">
+            <!-- Resplandores decorativos -->
+            <div class="absolute -top-24 -left-24 w-64 h-64 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -right-24 w-64 h-64 bg-pink-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-cyan-400 to-indigo-600 flex items-center justify-center font-display font-extrabold text-slate-950 text-3xl shadow-lg shadow-cyan-500/40">
+                    Hg
+                </div>
+
+                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-bold uppercase tracking-widest mb-3">
+                    Bio-Lab Mercurio • Toxicología Molecular
+                </span>
+
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mb-6">
+                    Presentación de:
+                </h2>
+
+                <!-- Lista de Integrantes -->
+                <div class="space-y-3 mb-8 max-w-lg mx-auto text-left">
+                    <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-cyan-400/40 transition-colors">
+                        <span class="w-8 h-8 rounded-xl bg-cyan-500/20 text-cyan-300 font-display font-bold text-sm flex items-center justify-center shrink-0">1</span>
+                        <span class="font-sans font-semibold text-slate-100 text-sm sm:text-base">Choqueño Cruz Yohan Lionel</span>
+                    </div>
+                    <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-pink-400/40 transition-colors">
+                        <span class="w-8 h-8 rounded-xl bg-pink-500/20 text-pink-300 font-display font-bold text-sm flex items-center justify-center shrink-0">2</span>
+                        <span class="font-sans font-semibold text-slate-100 text-sm sm:text-base">Suaña Pari Sebastian Isaac Francisco</span>
+                    </div>
+                    <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-amber-400/40 transition-colors">
+                        <span class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-300 font-display font-bold text-sm flex items-center justify-center shrink-0">3</span>
+                        <span class="font-sans font-semibold text-slate-100 text-sm sm:text-base">Colque Estaña Luis Jheyson</span>
+                    </div>
+                    <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-emerald-400/40 transition-colors">
+                        <span class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-300 font-display font-bold text-sm flex items-center justify-center shrink-0">4</span>
+                        <span class="font-sans font-semibold text-slate-100 text-sm sm:text-base">Laque Mamani Elohim</span>
+                    </div>
+                    <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-purple-400/40 transition-colors">
+                        <span class="w-8 h-8 rounded-xl bg-purple-500/20 text-purple-300 font-display font-bold text-sm flex items-center justify-center shrink-0">5</span>
+                        <span class="font-sans font-semibold text-slate-100 text-sm sm:text-base">Cahuaya Herrera Diego Santiago</span>
+                    </div>
+                </div>
+
+                <!-- Botón para ingresar a la aplicación -->
+                <button onclick="closeIntroOverlay()" class="btn-shimmer px-8 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-display font-bold text-base shadow-lg shadow-cyan-500/30 transition-all hover:scale-105 active:scale-95 inline-flex items-center gap-2.5 cursor-pointer">
+                    <span>Ingresar a la Presentación</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <!-- Etiqueta final -->
+                <p class="mt-5 text-xs font-display font-bold tracking-widest uppercase text-slate-400">
+                    (Alfa - 1)
+                </p>
+            </div>
+        </div>
+
+        <!-- Cronómetro de 10 segundos (Inferior Izquierda) -->
+        <div class="fixed bottom-4 left-4 z-[101] glass-card px-4 py-2.5 rounded-2xl border border-cyan-400/40 flex items-center gap-2.5 shadow-lg">
+            <i class="fa-solid fa-hourglass-half text-cyan-400 animate-pulse"></i>
+            <span class="text-xs sm:text-sm text-slate-200 font-semibold">
+                Iniciando en <span id="intro-countdown" class="font-display font-extrabold text-cyan-300 text-base">10</span>s
+            </span>
+        </div>
+    </div>
+
+    <!-- Enlaces a Instagram fijos en la parte inferior izquierda (aparecen después del cronómetro) -->
+    <div id="ig-links-fixed" class="hidden fixed bottom-4 left-4 z-50 flex flex-wrap items-center gap-2">
+        <a href="https://www.instagram.com/choq.yn/" target="_blank" rel="noopener noreferrer" class="glass-card px-3.5 py-2 rounded-2xl border border-pink-500/40 hover:border-pink-400 hover:bg-pink-500/20 text-xs sm:text-sm font-semibold text-pink-200 hover:text-white transition-all flex items-center gap-1.5 shadow-lg">
+            <i class="fa-brands fa-instagram text-pink-400 text-base"></i>
+            <span>@choq.yn</span>
+        </a>
+        <a href="https://www.instagram.com/isaaco_faunatico/" target="_blank" rel="noopener noreferrer" class="glass-card px-3.5 py-2 rounded-2xl border border-fuchsia-500/40 hover:border-fuchsia-400 hover:bg-fuchsia-500/20 text-xs sm:text-sm font-semibold text-fuchsia-200 hover:text-white transition-all flex items-center gap-1.5 shadow-lg">
+            <i class="fa-brands fa-instagram text-fuchsia-400 text-base"></i>
+            <span>@isaaco_faunatico</span>
+        </a>
+    </div>
 
     <!-- Canvas de partículas moleculares flotantes en el fondo -->
     <canvas id="bg-particles" class="fixed inset-0 pointer-events-none z-0 opacity-45"></canvas>
@@ -1099,6 +1179,46 @@
     <!-- LÓGICA JAVASCRIPT MODULAR Y COMPLETA                                  -->
     <!-- ===================================================================== -->
     <script>
+        /* ---------------------------------------------------------------------
+           0. CONTROL DE PANTALLA DE PRESENTACIÓN (SPLASH SCREEN + CRONÓMETRO)
+           --------------------------------------------------------------------- */
+        let introTimerInterval = null;
+
+        function startIntroCountdown() {
+            let secondsLeft = 10;
+            const countdownEl = document.getElementById('intro-countdown');
+            if (!countdownEl) return;
+
+            introTimerInterval = setInterval(() => {
+                secondsLeft -= 1;
+                countdownEl.textContent = secondsLeft;
+                if (secondsLeft <= 0) {
+                    closeIntroOverlay();
+                }
+            }, 1000);
+        }
+
+        function closeIntroOverlay() {
+            if (introTimerInterval) {
+                clearInterval(introTimerInterval);
+                introTimerInterval = null;
+            }
+            const overlay = document.getElementById('intro-overlay');
+            if (!overlay) return;
+            overlay.classList.add('opacity-0', 'pointer-events-none');
+            document.body.classList.remove('overflow-hidden');
+
+            // Mostrar los enlaces de Instagram en la parte inferior izquierda
+            const igLinks = document.getElementById('ig-links-fixed');
+            if (igLinks) {
+                igLinks.classList.remove('hidden');
+            }
+
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 500);
+        }
+
         /* ---------------------------------------------------------------------
            1. ESTADO GLOBAL Y DATOS CIENTÍFICOS (BASADOS EN LA PLANTILLA PDF)
            --------------------------------------------------------------------- */
@@ -2088,6 +2208,7 @@
            9. INICIALIZACIÓN AL CARGAR LA VENTANA
            --------------------------------------------------------------------- */
         window.onload = function () {
+            startIntroCountdown();
             initParticleCanvas();
             selectSpecies('Hg0');
             selectCascadeStep(1);
